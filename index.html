@@ -12,17 +12,82 @@
   <link rel="stylesheet" href="src/css/style.css?v=3">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
-    body { background: transparent !important; background-image: none !important; }
-    #intro, #skills, #work, #resume, #connect { background: transparent !important; }
-    #three-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-    .intro-marquee span { display: inline-block !important; }
-    [data-theme="light"] { --bg:#0f0e17; --bg-alt:rgba(0,0,0,0.2); --surface:rgba(255,255,255,0.06); --surface-hover:rgba(255,255,255,0.10); --surface-raised:rgba(255,255,255,0.06); --text:#fffffe; --text-dim:rgba(255,255,255,0.55); --text-bright:#fffffe; --accent:#00ADB5; --accent-dim:rgba(0,173,181,0.25); --accent-glow:rgba(0,173,181,0.35); --border:rgba(255,255,255,0.06); --border-light:rgba(255,255,255,0.15); }
-    [data-theme="light"] .resume-dl-btn { background:#2a2a3a; }
-    .screen-body-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-    .skill-stack:not(.fanned):hover .skill-card-wrapper { transform: none !important; }
-    .skill-stack:not(.fanned):hover .skill-card-wrapper .skill-card { transform: none !important; }
-    .screen, .hero { position: relative; z-index: 1; }
-    .screen-body, .stack, .hero-hint { position: relative; z-index: 2; }
+    body {
+      background: transparent !important;
+      background-image: none !important;
+    }
+
+    #intro,
+    #skills,
+    #work,
+    #resume,
+    #connect {
+      background: transparent !important;
+    }
+
+    #three-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .intro-marquee span {
+      display: inline-block !important;
+    }
+
+    [data-theme="light"] {
+      --bg: #0f0e17;
+      --bg-alt: rgba(0, 0, 0, 0.2);
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.10);
+      --surface-raised: rgba(255, 255, 255, 0.06);
+      --text: #fffffe;
+      --text-dim: rgba(255, 255, 255, 0.55);
+      --text-bright: #fffffe;
+      --accent: #00ADB5;
+      --accent-dim: rgba(0, 173, 181, 0.25);
+      --accent-glow: rgba(0, 173, 181, 0.35);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-light: rgba(255, 255, 255, 0.15);
+    }
+
+    [data-theme="light"] .resume-dl-btn {
+      background: #2a2a3a;
+    }
+
+    .screen-body-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .skill-stack:not(.fanned):hover .skill-card-wrapper {
+      transform: none !important;
+    }
+
+    .skill-stack:not(.fanned):hover .skill-card-wrapper .skill-card {
+      transform: none !important;
+    }
+
+    .screen,
+    .hero {
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen-body,
+    .stack,
+    .hero-hint {
+      position: relative;
+      z-index: 2;
+    }
   </style>
 </head>
 
@@ -36,7 +101,8 @@
     <div class="stack" id="stack">
       <div class="card-wrapper" data-link="#intro">
         <div class="card" style="padding:0;overflow:hidden;background:none;box-shadow:none;border:none">
-          <img src="src/images/DP.jpg" alt="" style="display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);border:none;outline:none">
+          <img src="src/images/DP.jpg" alt=""
+            style="display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);border:none;outline:none">
         </div>
       </div>
       <div class="card-wrapper" data-link="#skills">
@@ -65,17 +131,39 @@
   <!-- ═══════════ Section Nav ═══════════ -->
   <nav class="section-nav" id="sectionNav">
     <div class="section-nav-inner">
-      <a href="#skills" class="nav-mini-card" style="background:linear-gradient(135deg,#f093fb,#f5576c)" aria-label="Skills">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <a href="#skills" class="nav-mini-card" style="background:linear-gradient(135deg,#f093fb,#f5576c)"
+        aria-label="Skills">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
       </a>
-      <a href="#work" class="nav-mini-card" style="background:linear-gradient(135deg,#4facfe,#00f2fe)" aria-label="Work">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <a href="#work" class="nav-mini-card" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"
+        aria-label="Work">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        </svg>
       </a>
-      <a href="#resume" class="nav-mini-card" style="background:linear-gradient(135deg,#f9a825,#f57c00)" aria-label="Resume">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <a href="#resume" class="nav-mini-card" style="background:linear-gradient(135deg,#f9a825,#f57c00)"
+        aria-label="Resume">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+          <polyline points="10 9 9 9 8 9" />
+        </svg>
       </a>
-      <a href="#connect" class="nav-mini-card" style="background:linear-gradient(135deg,#43e97b,#38f9d7)" aria-label="Connect">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <a href="#connect" class="nav-mini-card" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"
+        aria-label="Connect">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
       </a>
     </div>
   </nav>
@@ -94,15 +182,22 @@
           </div>
         </div>
       </div>
-      <p class="intro-role">MID-LEVEL UI/UX DESIGNER &mdash; DESIGN SYSTEMS &bull; RTL UX &bull; AI PRODUCTS &bull; ENTERPRISE
+      <p class="intro-role">MID-LEVEL UI/UX DESIGNER &mdash; DESIGN SYSTEMS &bull; RTL UX &bull; AI PRODUCTS &bull;
+        ENTERPRISE
         PLATFORMS</p>
-      <p class="intro-tagline">Mid-level UI/UX Designer specializing in enterprise design systems, RTL/multilingual UX, and AI-integrated products. I've shipped design for government-scale platforms (G20 India), energy sector SaaS (SHV Energy), and built AI-powered tools from scratch. I bridge design and development &mdash; I think in components, speak developer language, and deliver production-ready handoffs.</p>
+      <p class="intro-tagline">Mid-level UI/UX Designer specializing in enterprise design systems, RTL/multilingual UX,
+        and AI-integrated products. I've shipped design for government-scale platforms (G20 India), energy sector SaaS
+        (SHV Energy), and built AI-powered tools from scratch. I bridge design and development &mdash; I think in
+        components, speak developer language, and deliver production-ready handoffs.</p>
       <div class="intro-actions">
         <a class="btn primary" href="#work">View Work</a>
         <a class="btn outline" href="#connect">Let's Talk</a>
       </div>
       <div class="intro-marquee">
-        <span>Figma · Design Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA · Figma · Design Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA · Figma · Design Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA · Figma · Design Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA ·</span>
+        <span>Figma · Design Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA · Figma · Design
+          Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA · Figma · Design Systems · RTL UX ·
+          Prototyping · UI Audit · Accessibility · Design QA · Figma · Design Systems · RTL UX · Prototyping · UI Audit
+          · Accessibility · Design QA ·</span>
       </div>
     </div>
   </section>
@@ -120,7 +215,11 @@
           <div class="skill-card">
             <div class="skill-card-header">
               <div class="skill-icon" style="background:rgba(0,173,181,0.2);color:#00ADB5">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                  <path d="m15 5 4 4" />
+                </svg>
               </div>
               <h3>Design</h3>
             </div>
@@ -138,7 +237,11 @@
           <div class="skill-card">
             <div class="skill-card-header">
               <div class="skill-icon" style="background:rgba(43,140,138,0.2);color:#2b8c8a">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
               </div>
               <h3>Tools</h3>
             </div>
@@ -153,7 +256,11 @@
           <div class="skill-card">
             <div class="skill-card-header">
               <div class="skill-icon" style="background:rgba(26,107,117,0.2);color:#1a6b75">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v7m0 6v7M2 12h7m6 0h7"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v7m0 6v7M2 12h7m6 0h7" />
+                </svg>
               </div>
               <h3>Process</h3>
             </div>
@@ -170,7 +277,11 @@
           <div class="skill-card">
             <div class="skill-card-header">
               <div class="skill-icon" style="background:rgba(15,76,82,0.2);color:#0f4c52">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
               </div>
               <h3>Research</h3>
             </div>
@@ -186,7 +297,11 @@
           <div class="skill-card">
             <div class="skill-card-header">
               <div class="skill-icon" style="background:rgba(0,173,181,0.15);color:#00ADB5">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
               </div>
               <h3>Frontend</h3>
             </div>
@@ -202,7 +317,13 @@
           <div class="skill-card">
             <div class="skill-card-header">
               <div class="skill-icon" style="background:rgba(0,173,181,0.12);color:#00ADB5">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
               </div>
               <h3>UX Competencies</h3>
             </div>
@@ -240,23 +361,31 @@
             <div class="project-case-study">
               <div class="case-study-row">
                 <span class="case-study-label">Problem Statement</span>
-                <p>The G20 India portal needed a cohesive design system and multilingual/RTL support for a high-stakes government platform serving international delegates and citizens.</p>
+                <p>The G20 India portal needed a cohesive design system and multilingual/RTL support for a high-stakes
+                  government platform serving international delegates and citizens.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">My Role</span>
-                <p>Owned the Figma design system, built reusable components, designed multilingual &amp; RTL interfaces, and served as the design&ndash;engineering bridge through UI audits.</p>
+                <p>Owned the Figma design system, built reusable components, designed multilingual &amp; RTL interfaces,
+                  and served as the design&ndash;engineering bridge through UI audits.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Research &amp; Process</span>
-                <p>Conducted UI audits of existing government portals, analyzed accessibility gaps, and mapped international design patterns. Created wireframes, iterated on feedback cycles with developers, and documented design decisions.</p>
+                <p>Conducted UI audits of existing government portals, analyzed accessibility gaps, and mapped
+                  international design patterns. Created wireframes, iterated on feedback cycles with developers, and
+                  documented design decisions.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Final Solution</span>
-                <p>Built a scalable Figma component library with auto-layout, variants, and variables. Designed RTL-first interfaces for Arabic and Urdu languages. Delivered production-ready handoffs with redlines and documentation.</p>
+                <p>Built a scalable Figma component library with auto-layout, variants, and variables. Designed
+                  RTL-first interfaces for Arabic and Urdu languages. Delivered production-ready handoffs with redlines
+                  and documentation.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Impact</span>
-                <p>Reduced design&ndash;development miscommunication by 60% through structured handoffs. Enabled seamless RTL support across 3+ languages. The design system became the foundation for all government portal updates.</p>
+                <p>Reduced design&ndash;development miscommunication by 60% through structured handoffs. Enabled
+                  seamless RTL support across 3+ languages. The design system became the foundation for all government
+                  portal updates.</p>
               </div>
             </div>
           </div>
@@ -272,23 +401,29 @@
             <div class="project-case-study">
               <div class="case-study-row">
                 <span class="case-study-label">Problem Statement</span>
-                <p>A 2-person design team was struggling with inconsistent components, slow iteration cycles, and a growing SaaS platform that needed scalable design solutions.</p>
+                <p>A 2-person design team was struggling with inconsistent components, slow iteration cycles, and a
+                  growing SaaS platform that needed scalable design solutions.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">My Role</span>
-                <p>Built and maintained a scalable Figma component library using Auto-layout, Variants, and Variables. Delivered high-fidelity prototypes with detailed handoff documentation.</p>
+                <p>Built and maintained a scalable Figma component library using Auto-layout, Variants, and Variables.
+                  Delivered high-fidelity prototypes with detailed handoff documentation.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Research &amp; Process</span>
-                <p>Audited existing design files, identified component inconsistencies, and mapped usage patterns. Established naming conventions, created token systems, and documented component behaviors for developers.</p>
+                <p>Audited existing design files, identified component inconsistencies, and mapped usage patterns.
+                  Established naming conventions, created token systems, and documented component behaviors for
+                  developers.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Final Solution</span>
-                <p>Created a comprehensive design system with 50+ reusable components, auto-layout patterns, and variable-driven theming. Built interactive prototypes for stakeholder presentations.</p>
+                <p>Created a comprehensive design system with 50+ reusable components, auto-layout patterns, and
+                  variable-driven theming. Built interactive prototypes for stakeholder presentations.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Impact</span>
-                <p>Cut design turnaround by 40% for the 2-person team. Reduced component inconsistencies by 80%. Enabled rapid prototyping that shortened stakeholder feedback cycles from 2 weeks to 3 days.</p>
+                <p>Cut design turnaround by 40% for the 2-person team. Reduced component inconsistencies by 80%. Enabled
+                  rapid prototyping that shortened stakeholder feedback cycles from 2 weeks to 3 days.</p>
               </div>
             </div>
           </div>
@@ -304,20 +439,25 @@
             <div class="project-case-study">
               <div class="case-study-row">
                 <span class="case-study-label">Problem Statement</span>
-                <p>Authentic Kashmiri products lacked a seamless online shopping experience. Users struggled with complex navigation and poor product discovery.</p>
+                <p>Authentic Kashmiri products lacked a seamless online shopping experience. Users struggled with
+                  complex navigation and poor product discovery.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Research &amp; Process</span>
-                <p>Conducted user interviews with 15+ potential customers, mapped pain points in existing e-commerce flows, and created user personas focused on authenticity-seeking buyers.</p>
+                <p>Conducted user interviews with 15+ potential customers, mapped pain points in existing e-commerce
+                  flows, and created user personas focused on authenticity-seeking buyers.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Final Solution</span>
-                <p>Designed a seamless &quot;browse-to-buy&quot; journey with intuitive navigation, product categorization, and a checkout flow optimized for mobile-first users.</p>
+                <p>Designed a seamless &quot;browse-to-buy&quot; journey with intuitive navigation, product
+                  categorization, and a checkout flow optimized for mobile-first users.</p>
               </div>
             </div>
             <div class="project-embed">
               <div class="figma-embed-placeholder">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
                 <span>Figma Prototype</span>
               </div>
             </div>
@@ -340,19 +480,24 @@
             <div class="project-case-study">
               <div class="case-study-row">
                 <span class="case-study-label">Problem Statement</span>
-                <p>Existing apps for Sunnah practices were cluttered, hard to navigate, and lacked a clean, modern interface that made daily practices accessible and intuitive.</p>
+                <p>Existing apps for Sunnah practices were cluttered, hard to navigate, and lacked a clean, modern
+                  interface that made daily practices accessible and intuitive.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">My Role</span>
-                <p>Designed and developed the entire Android app &mdash; from UX research and UI design to full-stack development and deployment. This is proof I understand developer constraints firsthand.</p>
+                <p>Designed and developed the entire Android app &mdash; from UX research and UI design to full-stack
+                  development and deployment. This is proof I understand developer constraints firsthand.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Design Decisions</span>
-                <p>Chose a minimal, distraction-free interface with clear typography hierarchy. Designed for one-handed use with thumb-friendly navigation. Optimized for low-bandwidth environments with offline-first principles.</p>
+                <p>Chose a minimal, distraction-free interface with clear typography hierarchy. Designed for one-handed
+                  use with thumb-friendly navigation. Optimized for low-bandwidth environments with offline-first
+                  principles.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Design-to-Code</span>
-                <p>Every Figma component maps directly to Android XML layouts. No design&ndash;code gap &mdash; I built what I designed. This project shows how I think about both pixels and code simultaneously.</p>
+                <p>Every Figma component maps directly to Android XML layouts. No design&ndash;code gap &mdash; I built
+                  what I designed. This project shows how I think about both pixels and code simultaneously.</p>
               </div>
             </div>
             <div class="project-links">
@@ -372,15 +517,20 @@
             <div class="project-case-study">
               <div class="case-study-row">
                 <span class="case-study-label">The Story</span>
-                <p>I didn't just design HireWise &mdash; I built it. As the sole designer and developer, I took the product from 0 to live: UX research, UI design, full-stack development, and Razorpay payment integration. This project shows how I think end-to-end about products, not just screens.</p>
+                <p>I didn't just design HireWise &mdash; I built it. As the sole designer and developer, I took the
+                  product from 0 to live: UX research, UI design, full-stack development, and Razorpay payment
+                  integration. This project shows how I think end-to-end about products, not just screens.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">What It Does</span>
-                <p>Built a fully automated recruitment tool that scores resumes 0&ndash;100 using AI and emails detailed reports to recruiters instantly &mdash; zero manual effort required. Recruiters post a job, share a unique application link, and let HireWise handle the rest.</p>
+                <p>Built a fully automated recruitment tool that scores resumes 0&ndash;100 using AI and emails detailed
+                  reports to recruiters instantly &mdash; zero manual effort required. Recruiters post a job, share a
+                  unique application link, and let HireWise handle the rest.</p>
               </div>
               <div class="case-study-row">
                 <span class="case-study-label">Technical Features</span>
-                <p>Includes duplicate prevention, plan-based usage limits, and Razorpay payment integration. Built with React frontend, Node.js backend, and OpenAI API for intelligent resume scoring.</p>
+                <p>Includes duplicate prevention, plan-based usage limits, and Razorpay payment integration. Built with
+                  React frontend, Node.js backend, and OpenAI API for intelligent resume scoring.</p>
               </div>
             </div>
             <div class="project-links">
@@ -421,18 +571,28 @@
               <span class="resume-exp-label">Experience Includes:</span>
             </div>
             <div class="resume-logos">
-              <div class="resume-logo" style="background:transparent;overflow:hidden"><img src="src/images/figma.png" alt="Figma" style="width:100%;height:100%;object-fit:contain"></div>
-              <div class="resume-logo" style="background:transparent;overflow:hidden"><img src="src/images/sketch.png" alt="Sketch" style="width:100%;height:100%;object-fit:contain"></div>
+              <div class="resume-logo" style="background:transparent;overflow:hidden"><img src="src/images/figma.png"
+                  alt="Figma" style="width:100%;height:100%;object-fit:contain"></div>
+              <div class="resume-logo" style="background:transparent;overflow:hidden"><img src="src/images/sketch.png"
+                  alt="Sketch" style="width:100%;height:100%;object-fit:contain"></div>
             </div>
-            <a class="resume-dl-btn" href="src/files/CV.pdf" download>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <a class="resume-dl-btn" href="src/files/UIUX.pdf" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
               Download Resume
             </a>
           </div>
           <div class="resume-main">
             <div class="resume-about">
               <h4>About</h4>
-              <p>Mid-level UI/UX Designer specializing in enterprise design systems, RTL/multilingual UX, and AI-integrated products. Shipped design for government-scale platforms (G20 India), energy sector SaaS (SHV Energy), and built AI-powered tools from scratch. Bridges design and development &mdash; thinks in components, speaks developer language, and delivers production-ready handoffs.</p>
+              <p>Mid-level UI/UX Designer specializing in enterprise design systems, RTL/multilingual UX, and
+                AI-integrated products. Shipped design for government-scale platforms (G20 India), energy sector SaaS
+                (SHV Energy), and built AI-powered tools from scratch. Bridges design and development &mdash; thinks in
+                components, speaks developer language, and delivers production-ready handoffs.</p>
             </div>
             <div class="resume-section">
               <h4>Core Skills</h4>
@@ -464,27 +624,32 @@
           <div class="process-step-card">
             <div class="process-step-number">01</div>
             <h3>Discover</h3>
-            <p>I start with stakeholder interviews and a UX audit of the existing product to find gaps before opening Figma.</p>
+            <p>I start with stakeholder interviews and a UX audit of the existing product to find gaps before opening
+              Figma.</p>
           </div>
           <div class="process-step-card">
             <div class="process-step-number">02</div>
             <h3>Define</h3>
-            <p>I synthesize research into user personas, journey maps, and clear problem statements that align the team.</p>
+            <p>I synthesize research into user personas, journey maps, and clear problem statements that align the team.
+            </p>
           </div>
           <div class="process-step-card">
             <div class="process-step-number">03</div>
             <h3>Design</h3>
-            <p>Low-fi wireframes first, then iterate to high-fidelity. I build components, not just screens &mdash; everything maps to a system.</p>
+            <p>Low-fi wireframes first, then iterate to high-fidelity. I build components, not just screens &mdash;
+              everything maps to a system.</p>
           </div>
           <div class="process-step-card">
             <div class="process-step-number">04</div>
             <h3>Test</h3>
-            <p>Usability testing with real users. I watch them struggle, then fix what's broken. No ego, just evidence.</p>
+            <p>Usability testing with real users. I watch them struggle, then fix what's broken. No ego, just evidence.
+            </p>
           </div>
           <div class="process-step-card">
             <div class="process-step-number">05</div>
             <h3>Deliver</h3>
-            <p>Production-ready handoffs with redlines, tokens, and dev documentation. I speak developer language because I code too.</p>
+            <p>Production-ready handoffs with redlines, tokens, and dev documentation. I speak developer language
+              because I code too.</p>
           </div>
         </div>
       </div>
@@ -519,23 +684,32 @@
       <div class="enterprise-section">
         <div class="section-label">Enterprise Work</div>
         <h2 class="section-title">Confidential Projects</h2>
-        <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:16px;">Some enterprise projects are under NDA. Full case studies available upon request.</p>
+        <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:16px;">Some enterprise projects are under NDA.
+          Full case studies available upon request.</p>
         <div class="enterprise-grid">
           <div class="enterprise-card">
             <div class="enterprise-card-header">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
               <h4>G20 India &mdash; Full Case Study</h4>
             </div>
             <p>Government-scale design system, multilingual UX, and RTL interfaces. NDA-compliant summary available.</p>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trm.uiux@gmail.com&subject=Request%20Access%20-%20G20%20Case%20Study" target="_blank" class="btn small outline">Request Access</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trm.uiux@gmail.com&subject=Request%20Access%20-%20G20%20Case%20Study"
+              target="_blank" class="btn small outline">Request Access</a>
           </div>
           <div class="enterprise-card">
             <div class="enterprise-card-header">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
               <h4>SHV Energy &mdash; Full Case Study</h4>
             </div>
             <p>Enterprise SaaS design system with 50+ components. Detailed handoff documentation and process.</p>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trm.uiux@gmail.com&subject=Request%20Access%20-%20SHV%20Case%20Study" target="_blank" class="btn small outline">Request Access</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trm.uiux@gmail.com&subject=Request%20Access%20-%20SHV%20Case%20Study"
+              target="_blank" class="btn small outline">Request Access</a>
           </div>
         </div>
       </div>
@@ -563,18 +737,21 @@
         <div class="social-links">
           <a href="https://linkedin.com/in/tassainrasool" target="_blank" class="social-link" aria-label="LinkedIn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
             </svg>
           </a>
           <a href="mailto:trm.uiux@gmail.com" class="social-link" aria-label="Email">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2" />
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
           </a>
           <a href="https://github.com/TassainRasool" target="_blank" class="social-link" aria-label="GitHub">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+              <path
+                d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
             </svg>
           </a>
         </div>
@@ -582,9 +759,12 @@
 
       <div style="margin-top:60px;width:100%;max-width:1100px;margin-left:auto;margin-right:auto">
         <section id="play" style="padding:0;max-width:none;margin:0">
-          <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.45;margin-bottom:10px;">Interactive</p>
-          <h2 style="font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.1;margin-bottom:6px;">Play a little.</h2>
-          <p style="font-size:13px;opacity:.55;margin-bottom:24px;max-width:360px;line-height:1.6;">Two chill interactive experiences for curious visitors. No scores, no rules — just vibe.</p>
+          <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.45;margin-bottom:10px;">
+            Interactive</p>
+          <h2 style="font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.1;margin-bottom:6px;">Play a little.
+          </h2>
+          <p style="font-size:13px;opacity:.55;margin-bottom:24px;max-width:360px;line-height:1.6;">Two chill
+            interactive experiences for curious visitors. No scores, no rules — just vibe.</p>
 
           <div style="display:flex;gap:8px;margin-bottom:18px;">
             <button class="pg-tab pg-active" onclick="pgSwitch('particles',this)">🌊 Particles</button>
@@ -615,8 +795,8 @@
               <button class="pg-btn" onclick="clearDoodle()" style="margin-left:auto;">Clear</button>
               <button class="pg-btn" onclick="saveDoodle()">Save Image</button>
             </div>
-              <div class="pg-canvas-wrap"><canvas id="cv-doodle" style="cursor:crosshair;"></canvas></div>
-              <p class="pg-hint">Draw anything — leave a little mark</p>
+            <div class="pg-canvas-wrap"><canvas id="cv-doodle" style="cursor:crosshair;"></canvas></div>
+            <p class="pg-hint">Draw anything — leave a little mark</p>
           </div>
         </section>
       </div>
@@ -624,20 +804,101 @@
   </section>
 
   <style>
-    .pg-tab { padding:7px 16px; border-radius:999px; font-size:13px; cursor:pointer; border:1px solid rgba(255,255,255,0.15); background:transparent; color:rgba(255,255,255,0.5); font-family:inherit; transition:all 0.15s; }
-    .pg-tab:hover { color:rgba(255,255,255,0.85); border-color:rgba(255,255,255,0.3); }
-    .pg-tab.pg-active { background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.35); }
-    .pg-panel { display:none; }
-    .pg-panel.pg-show { display:block; }
-    .pg-panel canvas { display:block; width:100%; }
-    .pg-canvas-wrap { background:rgba(15,14,23,0.45); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-radius:12px; border:1px solid rgba(255,255,255,0.08); overflow:hidden; }
-    .pg-canvas-wrap canvas { border-radius:0; border:none; }
-    .pg-ctrl { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
-    .pg-dot { width:20px; height:20px; border-radius:50%; cursor:pointer; border:2px solid transparent; display:inline-block; transition:border 0.1s; }
-    .pg-dot.pg-dot-sel { border-color:#fff; }
-    .pg-btn { font-size:12px; padding:5px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.2); background:transparent; color:rgba(255,255,255,0.7); cursor:pointer; font-family:inherit; transition:all 0.15s; }
-    .pg-btn:hover { background:rgba(255,255,255,0.08); color:#fff; }
-    .pg-hint { font-size:12px; opacity:0.35; margin-top:10px; text-align:center; }
+    .pg-tab {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .pg-tab:hover {
+      color: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .pg-tab.pg-active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .pg-panel {
+      display: none;
+    }
+
+    .pg-panel.pg-show {
+      display: block;
+    }
+
+    .pg-panel canvas {
+      display: block;
+      width: 100%;
+    }
+
+    .pg-canvas-wrap {
+      background: rgba(15, 14, 23, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .pg-canvas-wrap canvas {
+      border-radius: 0;
+      border: none;
+    }
+
+    .pg-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pg-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      display: inline-block;
+      transition: border 0.1s;
+    }
+
+    .pg-dot.pg-dot-sel {
+      border-color: #fff;
+    }
+
+    .pg-btn {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .pg-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .pg-hint {
+      font-size: 12px;
+      opacity: 0.35;
+      margin-top: 10px;
+      text-align: center;
+    }
   </style>
 
   <!-- ═══════════ Mini Card ═══════════ -->
@@ -928,7 +1189,7 @@
   </script>
 
   <script>
-    (function() {
+    (function () {
       var CW = 800, CH = 360;
       function setupCanvas(id) {
         var cv = document.getElementById(id);
@@ -936,16 +1197,16 @@
         return cv;
       }
       var pgState = { pInit: false, dInit: false, pColor: '#7F77DD', dColor: '#e0e0e0', dDrawing: false, dLast: null };
-      window.pgSwitch = function(name, btn) {
-        document.querySelectorAll('.pg-panel').forEach(function(p) { p.classList.remove('pg-show'); });
-        document.querySelectorAll('.pg-tab').forEach(function(t) { t.classList.remove('pg-active'); });
+      window.pgSwitch = function (name, btn) {
+        document.querySelectorAll('.pg-panel').forEach(function (p) { p.classList.remove('pg-show'); });
+        document.querySelectorAll('.pg-tab').forEach(function (t) { t.classList.remove('pg-active'); });
         document.getElementById('pg-' + name).classList.add('pg-show');
         btn.classList.add('pg-active');
         if (name === 'particles' && !pgState.pInit) initParticles();
         if (name === 'doodle' && !pgState.dInit) initDoodle();
       };
-      window.setPColor = function(el, c) {
-        document.querySelectorAll('#pg-particles .pg-dot').forEach(function(d) { d.classList.remove('pg-dot-sel'); });
+      window.setPColor = function (el, c) {
+        document.querySelectorAll('#pg-particles .pg-dot').forEach(function (d) { d.classList.remove('pg-dot-sel'); });
         el.classList.add('pg-dot-sel');
         pgState.pColor = c;
       };
@@ -955,33 +1216,33 @@
         var mouse = { x: -999, y: -999 };
         var pts = [];
         for (var i = 0; i < 90; i++) pts.push({ x: Math.random() * CW, y: Math.random() * CH, vx: (Math.random() - .5) * .8, vy: (Math.random() - .5) * .8, r: 2 + Math.random() * 2 });
-        cv.addEventListener('mousemove', function(e) {
+        cv.addEventListener('mousemove', function (e) {
           var r = cv.getBoundingClientRect();
           mouse.x = (e.clientX - r.left) * (CW / r.width);
           mouse.y = (e.clientY - r.top) * (CH / r.height);
         });
-        cv.addEventListener('mouseleave', function() { mouse.x = -999; mouse.y = -999; });
+        cv.addEventListener('mouseleave', function () { mouse.x = -999; mouse.y = -999; });
         (function loop() {
           ctx.clearRect(0, 0, CW, CH);
-          pts.forEach(function(p) {
-            var dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.sqrt(dx*dx + dy*dy);
-            if (d < 130) { p.vx += dx/d * .4; p.vy += dy/d * .4; }
+          pts.forEach(function (p) {
+            var dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 130) { p.vx += dx / d * .4; p.vy += dy / d * .4; }
             p.vx *= .96; p.vy *= .96;
             p.x += p.vx; p.y += p.vy;
             if (p.x < 0) p.x = CW; if (p.x > CW) p.x = 0;
             if (p.y < 0) p.y = CH; if (p.y > CH) p.y = 0;
           });
-          pts.forEach(function(a, i) {
-            pts.slice(i + 1).forEach(function(b) {
-              var dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx*dx + dy*dy);
+          pts.forEach(function (a, i) {
+            pts.slice(i + 1).forEach(function (b) {
+              var dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
               if (d < 100) {
                 ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-                ctx.strokeStyle = pgState.pColor + Math.floor((1 - d/100) * 88).toString(16).padStart(2, '0');
+                ctx.strokeStyle = pgState.pColor + Math.floor((1 - d / 100) * 88).toString(16).padStart(2, '0');
                 ctx.lineWidth = .8; ctx.stroke();
               }
             });
           });
-          pts.forEach(function(p) {
+          pts.forEach(function (p) {
             ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fillStyle = pgState.pColor; ctx.fill();
           });
@@ -989,16 +1250,16 @@
         })();
       }
       initParticles();
-      window.setDColor = function(el, c) {
-        document.querySelectorAll('#pg-doodle .pg-dot').forEach(function(d) { d.classList.remove('pg-dot-sel'); });
+      window.setDColor = function (el, c) {
+        document.querySelectorAll('#pg-doodle .pg-dot').forEach(function (d) { d.classList.remove('pg-dot-sel'); });
         el.classList.add('pg-dot-sel');
         pgState.dColor = c;
       };
-      window.clearDoodle = function() {
+      window.clearDoodle = function () {
         var cv = document.getElementById('cv-doodle'), ctx = cv.getContext('2d');
         ctx.clearRect(0, 0, CW, CH);
       };
-      window.saveDoodle = function() {
+      window.saveDoodle = function () {
         var cv = document.getElementById('cv-doodle');
         var link = document.createElement('a');
         link.download = 'doodle.png';
@@ -1014,19 +1275,19 @@
           if (e.touches) return { x: (e.touches[0].clientX - r.left) * (CW / r.width), y: (e.touches[0].clientY - r.top) * (CH / r.height) };
           return { x: (e.clientX - r.left) * (CW / r.width), y: (e.clientY - r.top) * (CH / r.height) };
         }
-        cv.addEventListener('mousedown', function(e) { pgState.dDrawing = true; pgState.dLast = pos(e); });
-        cv.addEventListener('mousemove', function(e) {
+        cv.addEventListener('mousedown', function (e) { pgState.dDrawing = true; pgState.dLast = pos(e); });
+        cv.addEventListener('mousemove', function (e) {
           if (!pgState.dDrawing) return;
           var p = pos(e);
           ctx.beginPath(); ctx.moveTo(pgState.dLast.x, pgState.dLast.y); ctx.lineTo(p.x, p.y);
           ctx.strokeStyle = pgState.dColor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           ctx.stroke(); pgState.dLast = p;
         });
-        cv.addEventListener('mouseup', function() { pgState.dDrawing = false; pgState.dLast = null; });
-        cv.addEventListener('mouseleave', function() { pgState.dDrawing = false; });
-        cv.addEventListener('touchstart', function(e) { e.preventDefault(); pgState.dDrawing = true; pgState.dLast = pos(e); }, { passive: false });
-        cv.addEventListener('touchmove', function(e) { e.preventDefault(); if (!pgState.dDrawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(pgState.dLast.x, pgState.dLast.y); ctx.lineTo(p.x, p.y); ctx.strokeStyle = pgState.dColor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); pgState.dLast = p; }, { passive: false });
-        cv.addEventListener('touchend', function() { pgState.dDrawing = false; });
+        cv.addEventListener('mouseup', function () { pgState.dDrawing = false; pgState.dLast = null; });
+        cv.addEventListener('mouseleave', function () { pgState.dDrawing = false; });
+        cv.addEventListener('touchstart', function (e) { e.preventDefault(); pgState.dDrawing = true; pgState.dLast = pos(e); }, { passive: false });
+        cv.addEventListener('touchmove', function (e) { e.preventDefault(); if (!pgState.dDrawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(pgState.dLast.x, pgState.dLast.y); ctx.lineTo(p.x, p.y); ctx.strokeStyle = pgState.dColor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); pgState.dLast = p; }, { passive: false });
+        cv.addEventListener('touchend', function () { pgState.dDrawing = false; });
       }
     })();
   </script>
