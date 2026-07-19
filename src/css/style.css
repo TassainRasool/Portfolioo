@@ -742,6 +742,63 @@ body {
   background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.3) 100%);
 }
 
+/* ── Case Study Structure ── */
+
+.project-case-study {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.case-study-row {
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.case-study-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.case-study-row p {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ── Figma Embed ── */
+
+.project-embed {
+  margin-top: 12px;
+}
+
+.figma-embed-placeholder {
+  width: 100%;
+  height: 120px;
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.figma-embed-placeholder svg {
+  opacity: 0.5;
+}
+
 /* ── CSS Mockups ── */
 
 .mockup {
@@ -975,9 +1032,245 @@ body {
   display: inline-flex;
 }
 
+.btn.small.primary {
+  background: linear-gradient(135deg, #00ADB5, #005a61);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0,173,181,0.3);
+}
+
+.btn.small.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,173,181,0.4);
+}
+
 /* ═══════════════════════════════════════
    Connect Screen
    ═══════════════════════════════════════ */
+
+/* ── My Process Section ── */
+
+.process-section {
+  margin-bottom: 48px;
+}
+
+.process-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.process-step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 16px;
+  text-align: center;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.process-step-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-dim);
+  transform: translateY(-4px);
+}
+
+.process-step-number {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.process-step-card h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.process-step-card p {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.process-step-connector {
+  display: none;
+}
+
+/* ── Testimonials Section ── */
+
+.testimonials-section {
+  margin-bottom: 48px;
+}
+
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font-size: 3rem;
+  color: var(--accent);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.testimonial-text {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 16px;
+  padding-left: 8px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.testimonial-info h4 {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.testimonial-info span {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+/* ── What I'm Open To Section ── */
+
+.open-to-section {
+  margin-bottom: 32px;
+}
+
+.open-to-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.open-to-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  transition: all var(--transition);
+}
+
+.open-to-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-dim);
+}
+
+.open-to-card h4 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.open-to-card p {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ── Enterprise Section (Password Protected) ── */
+
+.enterprise-section {
+  margin-bottom: 32px;
+}
+
+.enterprise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.enterprise-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.enterprise-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,173,181,0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.enterprise-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-dim);
+  transform: translateY(-2px);
+}
+
+.enterprise-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.enterprise-card-header svg {
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.enterprise-card-header h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.enterprise-card p {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,173,181,0.15), transparent);
+  margin: 32px 0;
+}
 
 .connect-text {
   font-size: 0.9rem;
@@ -1619,6 +1912,19 @@ body {
 
   /* Process */
   .process-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .process-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .open-to-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enterprise-grid {
     grid-template-columns: 1fr;
   }
 
