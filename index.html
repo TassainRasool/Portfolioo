@@ -1,601 +1,566 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tassain Rasool Malik — UI/UX Designer</title>
+  <meta name="description"
+    content="Tassain Rasool Malik is a mid-level UI/UX designer specialising in enterprise design systems, RTL/multilingual UX and AI-integrated products.">
   <link rel="icon" href="src/images/web/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="src/images/web/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="src/images/web/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="src/images/web/icon-512.png">
-  <link rel="stylesheet" href="src/css/style.css?v=3">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <style>
-    body {
-      background: transparent !important;
-      background-image: none !important;
-    }
 
-    #intro,
-    #skills,
-    #work,
-    #resume,
-    #connect {
-      background: transparent !important;
-    }
+  <script>document.documentElement.classList.add('js');</script>
 
-    #three-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .intro-marquee span {
-      display: inline-block !important;
-    }
-
-    [data-theme="light"] {
-      --bg: #0f0e17;
-      --bg-alt: rgba(0, 0, 0, 0.2);
-      --surface: rgba(255, 255, 255, 0.06);
-      --surface-hover: rgba(255, 255, 255, 0.10);
-      --surface-raised: rgba(255, 255, 255, 0.06);
-      --text: #fffffe;
-      --text-dim: rgba(255, 255, 255, 0.55);
-      --text-bright: #fffffe;
-      --accent: #00ADB5;
-      --accent-dim: rgba(0, 173, 181, 0.25);
-      --accent-glow: rgba(0, 173, 181, 0.35);
-      --border: rgba(255, 255, 255, 0.06);
-      --border-light: rgba(255, 255, 255, 0.15);
-    }
-
-    [data-theme="light"] .resume-dl-btn {
-      background: #2a2a3a;
-    }
-
-    .screen-body-center {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-
-    .skill-stack:not(.fanned):hover .skill-card-wrapper {
-      transform: none !important;
-    }
-
-    .skill-stack:not(.fanned):hover .skill-card-wrapper .skill-card {
-      transform: none !important;
-    }
-
-    .screen,
-    .hero {
-      position: relative;
-      z-index: 1;
-    }
-
-    .screen-body,
-    .stack,
-    .hero-hint {
-      position: relative;
-      z-index: 2;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="src/css/style.css?v=9">
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ═══════════ Hero ─ Card Stack ═══════════ -->
-  <div class="hero">
-    <div class="floating-dots">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="stack" id="stack">
-      <div class="card-wrapper" data-link="#intro">
-        <div class="card" style="padding:0;overflow:hidden;background:none;box-shadow:none;border:none">
-          <img src="src/images/DP.jpg" alt=""
-            style="display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);border:none;outline:none">
-        </div>
-      </div>
-      <div class="card-wrapper" data-link="#skills">
-        <div class="card">
-          <span class="card-title-vert">Skills</span>
-        </div>
-      </div>
-      <div class="card-wrapper" data-link="#work">
-        <div class="card">
-          <span class="card-title-vert">Work</span>
-        </div>
-      </div>
-      <div class="card-wrapper" data-link="#resume">
-        <div class="card">
-          <span class="card-title-vert">Resume</span>
-        </div>
-      </div>
-      <div class="card-wrapper" data-link="#connect">
-        <div class="card">
-          <span class="card-title-vert">Connect</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="scene" id="home">
+    <main class="poster" id="main">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="Tassain Rasool — home">Tassain<sup>®</sup></a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#work">Work <sup>05</sup></a>
+          <a href="#skills">Skills <sup>06</sup></a>
+          <a href="#resume">Resume</a>
+          <a href="#process">Process</a>
+          <a href="#connect">Contact</a>
+        </nav>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu"
+          aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </header>
 
-  <!-- ═══════════ Section Nav ═══════════ -->
-  <nav class="section-nav" id="sectionNav">
-    <div class="section-nav-inner">
-      <a href="#skills" class="nav-mini-card" style="background:linear-gradient(135deg,#f093fb,#f5576c)"
-        aria-label="Skills">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-        </svg>
-      </a>
-      <a href="#work" class="nav-mini-card" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"
-        aria-label="Work">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-        </svg>
-      </a>
-      <a href="#resume" class="nav-mini-card" style="background:linear-gradient(135deg,#f9a825,#f57c00)"
-        aria-label="Resume">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-          <polyline points="10 9 9 9 8 9" />
-        </svg>
-      </a>
-      <a href="#connect" class="nav-mini-card" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"
-        aria-label="Connect">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
-      </a>
-    </div>
-  </nav>
+      <!-- ═══════════ Hero ═══════════ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true">
+          <i class="v" style="left:24.5%"></i>
+          <i class="v" style="left:51.5%"></i>
+          <i class="v" style="left:76.5%"></i>
+          <i class="h" style="top:32.5%"></i>
+          <i class="h" style="top:67%"></i>
+        </div>
 
-  <!-- ═══════════ Intro ═══════════ -->
-  <section id="intro" class="screen">
-    <div class="floating-dots">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="screen-body center">
-      <div class="intro-name-row">
-        <h1 class="intro-name">Tassain Rasool Malik</h1>
-        <div class="intro-avatar">
-          <div class="avatar-ring">
-            <img class="avatar-img" src="src/images/DP.jpg" alt="Tassain Rasool Malik">
-          </div>
-        </div>
-      </div>
-      <p class="intro-role">MID-LEVEL UI/UX DESIGNER &mdash; DESIGN SYSTEMS &bull; RTL UX &bull; AI PRODUCTS &bull;
-        ENTERPRISE
-        PLATFORMS</p>
-      <p class="intro-tagline">Mid-level UI/UX Designer specializing in enterprise design systems, RTL/multilingual UX,
-        and AI-integrated products. I've shipped design for government-scale platforms (G20 India), energy sector SaaS
-        (SHV Energy), and built AI-powered tools from scratch. I bridge design and development &mdash; I think in
-        components, speak developer language, and deliver production-ready handoffs.</p>
-      <div class="intro-actions">
-        <a class="btn primary" href="#work">View Work</a>
-        <a class="btn outline" href="#connect">Let's Talk</a>
-      </div>
-      <div class="intro-marquee">
-        <span>Figma · Design Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA · Figma · Design
-          Systems · RTL UX · Prototyping · UI Audit · Accessibility · Design QA · Figma · Design Systems · RTL UX ·
-          Prototyping · UI Audit · Accessibility · Design QA · Figma · Design Systems · RTL UX · Prototyping · UI Audit
-          · Accessibility · Design QA ·</span>
-      </div>
-    </div>
-  </section>
+        <p class="ghost-name" aria-hidden="true">TASSAIN</p>
 
-  <!-- ═══════════ Skills ═══════════ -->
-  <section id="skills" class="screen">
-    <div class="floating-dots">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="screen-body">
-      <div class="section-label">Skills</div>
+        <div class="portrait-wrap">
+          <img class="portrait" src="src/images/DP.jpg"
+            alt="Tassain Rasool Malik, a UI/UX designer with glasses, photographed against a warm brown backdrop.">
+        </div>
 
-      <div class="skill-stack" id="skillStack">
-        <div class="skill-card-wrapper">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon" style="background:rgba(0,173,181,0.2);color:#00ADB5">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                  <path d="m15 5 4 4" />
-                </svg>
-              </div>
-              <h3>Design</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Design Systems</span>
-              <span class="skill-tag">UI/UX Design</span>
-              <span class="skill-tag">Wireframing</span>
-              <span class="skill-tag">Prototyping</span>
-              <span class="skill-tag">High-fidelity Mockups</span>
-              <span class="skill-tag">RTL / Multilingual UX</span>
-            </div>
-          </div>
+        <p class="hero-intro">
+          <span>I design enterprise systems,</span>
+          <span>RTL experiences and AI</span>
+          <span>products that feel effortless.</span>
+        </p>
+
+        <a class="project-card" href="#project-g20" aria-label="View the G20 India project">
+          <span class="project-card__img">
+            <img src="src/images/G20.jpg" alt="Government building with flags, representing the G20 India project.">
+          </span>
+          <span class="project-card__meta">
+            <span class="left">✳ G20 India</span>
+            <span class="right">/Gov Design</span>
+          </span>
+        </a>
+
+        <div class="identity">
+          <span class="copyright">©2022</span>
+          <h1 class="display-name" id="hero-title">TASSAIN</h1>
         </div>
-        <div class="skill-card-wrapper">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon" style="background:rgba(43,140,138,0.2);color:#2b8c8a">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path
-                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                </svg>
-              </div>
-              <h3>Tools</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Figma</span>
-              <span class="skill-tag">Sketch</span>
-              <span class="skill-tag">Adobe</span>
-            </div>
+
+        <a class="contact-card" href="mailto:trm.uiux@gmail.com">
+          <span class="contact-card__top">
+            <span>Let's Talk</span>
+            <span class="star" aria-hidden="true">✳</span>
+          </span>
+          <span class="contact-card__body">
+            <img class="contact-avatar" src="src/images/DP.jpg" alt="">
+            <span class="contact-meta">
+              <strong>Tassain</strong>
+              <span>UI/UX Designer</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+
+        <span class="plus" style="left:2%;top:32.5%" aria-hidden="true"></span>
+        <span class="plus" style="left:51.5%;top:32.5%" aria-hidden="true"></span>
+        <span class="plus" style="left:76.5%;top:32.5%" aria-hidden="true"></span>
+        <span class="plus" style="left:98%;top:32.5%" aria-hidden="true"></span>
+        <span class="plus" style="left:24.5%;top:67%" aria-hidden="true"></span>
+        <span class="plus" style="left:76.5%;top:67%" aria-hidden="true"></span>
+        <span class="plus" style="left:2%;top:94%" aria-hidden="true"></span>
+        <span class="plus" style="left:98%;top:94%" aria-hidden="true"></span>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__inner">
+          <div class="ticker__group">
+            <span>Available for select Projects</span><i>✳</i>
+            <span>Design Systems</span><i>✳</i>
+            <span>RTL / Multilingual UX</span><i>✳</i>
+            <span>AI Products</span><i>✳</i>
+            <span>Enterprise Platforms</span><i>✳</i>
+            <span>Based in India</span><i>✳</i>
+            <span>Working worldwide</span><i>✳</i>
           </div>
-        </div>
-        <div class="skill-card-wrapper">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon" style="background:rgba(26,107,117,0.2);color:#1a6b75">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M12 2v7m0 6v7M2 12h7m6 0h7" />
-                </svg>
-              </div>
-              <h3>Process</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">UX Research</span>
-              <span class="skill-tag">User Flows</span>
-              <span class="skill-tag">UI Audits</span>
-              <span class="skill-tag">Design Documentation</span>
-              <span class="skill-tag">Developer Handoff</span>
-            </div>
-          </div>
-        </div>
-        <div class="skill-card-wrapper">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon" style="background:rgba(15,76,82,0.2);color:#0f4c52">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
-              </div>
-              <h3>Research</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">User Interviews</span>
-              <span class="skill-tag">Usability Testing</span>
-              <span class="skill-tag">A/B Testing</span>
-              <span class="skill-tag">Journey Mapping</span>
-            </div>
-          </div>
-        </div>
-        <div class="skill-card-wrapper">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon" style="background:rgba(0,173,181,0.15);color:#00ADB5">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </div>
-              <h3>Frontend</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">HTML/CSS</span>
-              <span class="skill-tag">Responsive Design</span>
-              <span class="skill-tag">React Basics</span>
-              <span class="skill-tag">Design Handoff</span>
-            </div>
-          </div>
-        </div>
-        <div class="skill-card-wrapper">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon" style="background:rgba(0,173,181,0.12);color:#00ADB5">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <h3>UX Competencies</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Accessibility Design (WCAG)</span>
-              <span class="skill-tag">Component Auditing</span>
-              <span class="skill-tag">Stakeholder Presentations</span>
-              <span class="skill-tag">Design QA &amp; Redlines</span>
-              <span class="skill-tag">Usability Heuristics (Nielsen's 10)</span>
-              <span class="skill-tag">Cross-functional Collaboration</span>
-            </div>
+          <div class="ticker__group">
+            <span>Available for select Projects</span><i>✳</i>
+            <span>Design Systems</span><i>✳</i>
+            <span>RTL / Multilingual UX</span><i>✳</i>
+            <span>AI Products</span><i>✳</i>
+            <span>Enterprise Platforms</span><i>✳</i>
+            <span>Based in India</span><i>✳</i>
+            <span>Working worldwide</span><i>✳</i>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ═══════════ Work ═══════════ -->
-  <section id="work" class="screen">
-    <div class="floating-dots">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="screen-body">
-      <div class="section-label">Projects</div>
-      <h2 class="section-title">Experience &mdash; Jul&nbsp;2022&nbsp;&ndash;&nbsp;Present</h2>
+      <!-- ═══════════ About ═══════════ -->
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="section-eyebrow reveal">
+          <span>01 / About</span>
+          <span class="eyebrow-mid">Mid-level UI/UX Designer — India</span>
+          <span class="mark" aria-hidden="true">✳</span>
+        </div>
 
-      <div class="projects">
-        <div class="project" style="--project-hue: 250">
-          <div class="project-thumb">
-            <img class="project-img" src="src/images/G20.jpg" alt="G20 India Project">
-          </div>
-          <div class="project-info">
-            <span class="project-cat">Design Support Engineer &amp; UI Designer</span>
-            <h3>G20 India Project</h3>
-            <div class="project-case-study">
-              <div class="case-study-row">
-                <span class="case-study-label">Problem Statement</span>
-                <p>The G20 India portal needed a cohesive design system and multilingual/RTL support for a high-stakes
-                  government platform serving international delegates and citizens.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">My Role</span>
-                <p>Owned the Figma design system, built reusable components, designed multilingual &amp; RTL interfaces,
-                  and served as the design&ndash;engineering bridge through UI audits.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Research &amp; Process</span>
-                <p>Conducted UI audits of existing government portals, analyzed accessibility gaps, and mapped
-                  international design patterns. Created wireframes, iterated on feedback cycles with developers, and
-                  documented design decisions.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Final Solution</span>
-                <p>Built a scalable Figma component library with auto-layout, variants, and variables. Designed
-                  RTL-first interfaces for Arabic and Urdu languages. Delivered production-ready handoffs with redlines
-                  and documentation.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Impact</span>
-                <p>Reduced design&ndash;development miscommunication by 60% through structured handoffs. Enabled
-                  seamless RTL support across 3+ languages. The design system became the foundation for all government
-                  portal updates.</p>
-              </div>
-            </div>
+        <div class="about-layout">
+          <h2 class="about-title reveal" id="about-title">Systems,<br>not screens.</h2>
+          <div class="about-body reveal" style="--d:.12s">
+            <p>I'm Tassain, a UI/UX designer with 4+ years shaping enterprise platforms, design systems and AI-integrated
+              products. I've shipped design for government-scale platforms (G20 India), energy-sector SaaS (SHV
+              Energy), and built AI tools from scratch.</p>
+            <p>My approach sits between systems and craft: audit what exists, define the rules, then design the
+              components — and hand them off in a language developers can build from.</p>
+            <a class="inline-link" href="src/files/UIUX.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
-        <div class="project" style="--project-hue: 340">
-          <div class="project-thumb">
-            <img class="project-img" src="src/images/SHV.jpg" alt="SHV Energy Project">
+        <div class="stats reveal" style="--d:.18s">
+          <div class="stat">
+            <span class="stat-num">04<sup>+</sup></span>
+            <span class="stat-label">Years designing</span>
           </div>
-          <div class="project-info">
-            <span class="project-cat">UI/UX Team Member</span>
-            <h3>SHV Energy Project</h3>
-            <div class="project-case-study">
-              <div class="case-study-row">
-                <span class="case-study-label">Problem Statement</span>
-                <p>A 2-person design team was struggling with inconsistent components, slow iteration cycles, and a
-                  growing SaaS platform that needed scalable design solutions.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">My Role</span>
-                <p>Built and maintained a scalable Figma component library using Auto-layout, Variants, and Variables.
-                  Delivered high-fidelity prototypes with detailed handoff documentation.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Research &amp; Process</span>
-                <p>Audited existing design files, identified component inconsistencies, and mapped usage patterns.
-                  Established naming conventions, created token systems, and documented component behaviors for
-                  developers.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Final Solution</span>
-                <p>Created a comprehensive design system with 50+ reusable components, auto-layout patterns, and
-                  variable-driven theming. Built interactive prototypes for stakeholder presentations.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Impact</span>
-                <p>Cut design turnaround by 40% for the 2-person team. Reduced component inconsistencies by 80%. Enabled
-                  rapid prototyping that shortened stakeholder feedback cycles from 2 weeks to 3 days.</p>
-              </div>
-            </div>
+          <div class="stat">
+            <span class="stat-num">05</span>
+            <span class="stat-label">Products shipped</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">60<sup>%</sup></span>
+            <span class="stat-label">Less design–dev friction</span>
           </div>
         </div>
+      </section>
 
-        <div class="project" style="--project-hue: 180">
-          <div class="project-thumb">
-            <img class="project-img" src="src/images/ke.png" alt="Kashmiri Essence">
-          </div>
-          <div class="project-info">
-            <span class="project-cat">UI/UX Designer (Independent Project)</span>
-            <h3>Kashmiri Essence</h3>
-            <div class="project-case-study">
-              <div class="case-study-row">
-                <span class="case-study-label">Problem Statement</span>
-                <p>Authentic Kashmiri products lacked a seamless online shopping experience. Users struggled with
-                  complex navigation and poor product discovery.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Research &amp; Process</span>
-                <p>Conducted user interviews with 15+ potential customers, mapped pain points in existing e-commerce
-                  flows, and created user personas focused on authenticity-seeking buyers.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Final Solution</span>
-                <p>Designed a seamless &quot;browse-to-buy&quot; journey with intuitive navigation, product
-                  categorization, and a checkout flow optimized for mobile-first users.</p>
-              </div>
-            </div>
-            <div class="project-embed">
-              <div class="figma-embed-placeholder">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                </svg>
-                <span>Figma Prototype</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://www.figma.com/design/WvDhRcbp0ownXcszKRCZOV/Kashmiri-Essencs?node-id=0-1&t=WVATCPC4yEAuLnKl-1"
-                target="_blank" class="btn small outline">View in Figma</a>
-              <a href="https://www.figma.com/proto/WvDhRcbp0ownXcszKRCZOV/Kashmiri-Essencs?node-id=0-1&t=WVATCPC4yEAuLnKl-1"
-                target="_blank" class="btn small primary">View Prototype</a>
-            </div>
-          </div>
+      <!-- ═══════════ Work ═══════════ -->
+      <section class="section work" id="work" aria-labelledby="work-title">
+        <div class="section-eyebrow reveal">
+          <span>02 / Selected Work</span>
+          <span class="eyebrow-mid">Enterprise, product &amp; AI</span>
+          <span class="mark" aria-hidden="true">✳</span>
         </div>
 
-        <div class="project" style="--project-hue: 30">
-          <div class="project-thumb">
-            <img class="project-img" src="src/images/Sunnah.png" alt="Sunnah App">
-          </div>
-          <div class="project-info">
-            <span class="project-cat">Android App (UI/UX &amp; Development)</span>
-            <h3>Sunnah App</h3>
-            <div class="project-case-study">
-              <div class="case-study-row">
-                <span class="case-study-label">Problem Statement</span>
-                <p>Existing apps for Sunnah practices were cluttered, hard to navigate, and lacked a clean, modern
-                  interface that made daily practices accessible and intuitive.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">My Role</span>
-                <p>Designed and developed the entire Android app &mdash; from UX research and UI design to full-stack
-                  development and deployment. This is proof I understand developer constraints firsthand.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Design Decisions</span>
-                <p>Chose a minimal, distraction-free interface with clear typography hierarchy. Designed for one-handed
-                  use with thumb-friendly navigation. Optimized for low-bandwidth environments with offline-first
-                  principles.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Design-to-Code</span>
-                <p>Every Figma component maps directly to Android XML layouts. No design&ndash;code gap &mdash; I built
-                  what I designed. This project shows how I think about both pixels and code simultaneously.</p>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/TassainRasool/SunnahApp/releases/download/v1.1.1/Sunnah.apk" target="_blank"
-                class="btn small outline">Download APK</a>
-            </div>
-          </div>
+        <div class="section-heading reveal">
+          <h2 id="work-title">Selected<br>Projects</h2>
+          <p class="section-note">From government-scale platforms to 0→1 AI tools — designed, documented and shipped.
+          </p>
         </div>
 
-        <div class="project" style="--project-hue: 270">
-          <div class="project-thumb">
-            <img class="project-img" src="src/images/HireWise.png" alt="HireWise AI Resume Screening">
-          </div>
-          <div class="project-info">
-            <span class="project-cat">Full-Stack AI Project &mdash; Designer &amp; Builder</span>
-            <h3>HireWise &mdash; AI Resume Screening Agent</h3>
-            <div class="project-case-study">
-              <div class="case-study-row">
-                <span class="case-study-label">The Story</span>
-                <p>I didn't just design HireWise &mdash; I built it. As the sole designer and developer, I took the
-                  product from 0 to live: UX research, UI design, full-stack development, and Razorpay payment
-                  integration. This project shows how I think end-to-end about products, not just screens.</p>
+        <div class="project-list">
+          <!-- G20 -->
+          <article class="project-entry reveal" id="project-g20">
+            <header class="project-entry__head">
+              <span class="project-index">01</span>
+              <div class="project-entry__title">
+                <h3>G20 India Project</h3>
+                <span class="project-role">Design Support Engineer &amp; UI Designer</span>
               </div>
-              <div class="case-study-row">
-                <span class="case-study-label">What It Does</span>
-                <p>Built a fully automated recruitment tool that scores resumes 0&ndash;100 using AI and emails detailed
-                  reports to recruiters instantly &mdash; zero manual effort required. Recruiters post a job, share a
-                  unique application link, and let HireWise handle the rest.</p>
-              </div>
-              <div class="case-study-row">
-                <span class="case-study-label">Technical Features</span>
-                <p>Includes duplicate prevention, plan-based usage limits, and Razorpay payment integration. Built with
-                  React frontend, Node.js backend, and OpenAI API for intelligent resume scoring.</p>
+              <span class="project-tag">Government · Design system</span>
+            </header>
+            <div class="project-entry__body">
+              <figure class="project-visual project-visual--g20">
+                <span class="project-visual__label">Public sector</span>
+                <img src="src/images/G20.jpg" loading="lazy" decoding="async"
+                  alt="Government building with flags, representing the G20 India project.">
+              </figure>
+              <div class="project-details">
+                <dl class="case-study">
+                  <div class="case-row">
+                    <dt>Problem</dt>
+                    <dd>The G20 India portal needed a cohesive design system and multilingual/RTL support for a
+                      high-stakes government platform serving international delegates and citizens.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>My role</dt>
+                    <dd>Owned the Figma design system, built reusable components, designed multilingual &amp; RTL
+                      interfaces, and served as the design–engineering bridge through UI audits.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Research</dt>
+                    <dd>Audited existing government portals, mapped accessibility gaps and international design
+                      patterns, then iterated wireframes through developer feedback cycles.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Solution</dt>
+                    <dd>A scalable Figma library with auto-layout, variants and variables; RTL-first interfaces for
+                      Arabic and Urdu; production-ready handoffs with redlines and documentation.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Impact</dt>
+                    <dd>60% less design–dev miscommunication, seamless RTL across 3+ languages, and a system that
+                      became the foundation for later portal updates.</dd>
+                  </div>
+                </dl>
               </div>
             </div>
-            <div class="project-links">
-              <a href="https://tryhirewise.netlify.app" target="_blank" class="btn small outline">Live Site</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          </article>
 
-  <!-- ═══════════ Resume ═══════════ -->
-  <section id="resume" class="screen">
-    <div class="floating-dots">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="screen-body">
-      <div class="section-label">Resume</div>
-      <div class="screen-body-center">
-        <h2 class="section-title">Professional&nbsp;Profile</h2>
-        <div class="resume-card">
-          <div class="resume-sidebar">
-            <div class="resume-dp-wrap">
-              <img src="src/images/DP.jpg" alt="Tassain Rasool Malik" class="resume-dp">
-              <div class="resume-otw">
-                <span>Open to Work</span>
+          <!-- SHV -->
+          <article class="project-entry project-entry--flip reveal" id="project-shv">
+            <header class="project-entry__head">
+              <span class="project-index">02</span>
+              <div class="project-entry__title">
+                <h3>SHV Energy Project</h3>
+                <span class="project-role">UI/UX Team Member</span>
               </div>
+              <span class="project-tag">Energy SaaS · Design system</span>
+            </header>
+            <div class="project-entry__body">
+              <figure class="project-visual project-visual--shv">
+                <span class="project-visual__label">Enterprise</span>
+                <img src="src/images/SHV.jpg" loading="lazy" decoding="async"
+                  alt="Industrial power plant and electricity pylons in black and white, representing SHV Energy.">
+              </figure>
+              <div class="project-details">
+                <dl class="case-study">
+                  <div class="case-row">
+                    <dt>Problem</dt>
+                    <dd>A two-person design team was struggling with inconsistent components, slow iteration cycles,
+                      and a growing SaaS platform that needed scalable design solutions.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>My role</dt>
+                    <dd>Built and maintained a scalable Figma component library using auto-layout, variants and
+                      variables. Delivered high-fidelity prototypes with detailed handoff documentation.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Research</dt>
+                    <dd>Audited existing files, mapped component usage, and established naming conventions, token
+                      systems and documented component behaviour for developers.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Solution</dt>
+                    <dd>A comprehensive system with 50+ reusable components, auto-layout patterns and variable-driven
+                      theming, plus interactive prototypes for stakeholder presentations.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Impact</dt>
+                    <dd>40% faster design turnaround, 80% fewer component inconsistencies, and feedback cycles cut
+                      from two weeks to three days.</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kashmiri Essence -->
+          <article class="project-entry reveal" id="project-kashmiri">
+            <header class="project-entry__head">
+              <span class="project-index">03</span>
+              <div class="project-entry__title">
+                <h3>Kashmiri Essence</h3>
+                <span class="project-role">UI/UX Designer (Independent Project)</span>
+              </div>
+              <span class="project-tag">E-commerce · UX</span>
+            </header>
+            <div class="project-entry__body">
+              <figure class="project-visual project-visual--ke">
+                <span class="project-visual__label">Mobile commerce</span>
+                <img src="src/images/ke.png" loading="lazy" decoding="async"
+                  alt="Kashmiri Essence mobile app screens: splash, login and sign-up screens.">
+              </figure>
+              <div class="project-details">
+                <dl class="case-study">
+                  <div class="case-row">
+                    <dt>Problem</dt>
+                    <dd>Authentic Kashmiri products lacked a seamless online shopping experience — complex navigation
+                      and poor product discovery pushed buyers away.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Research</dt>
+                    <dd>Interviewed 15+ potential customers, mapped pain points in existing e-commerce flows, and
+                      defined personas around authenticity-seeking buyers.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Solution</dt>
+                    <dd>A mobile-first browse-to-buy journey with intuitive navigation, clear product categories and a
+                      checkout flow built for first-time buyers.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a class="inline-link"
+                    href="https://www.figma.com/design/WvDhRcbp0ownXcszKRCZOV/Kashmiri-Essencs?node-id=0-1&amp;t=WVATCPC4yEAuLnKl-1"
+                    target="_blank" rel="noopener">View in Figma <span aria-hidden="true">↗</span></a>
+                  <a class="inline-link"
+                    href="https://www.figma.com/proto/WvDhRcbp0ownXcszKRCZOV/Kashmiri-Essencs?node-id=0-1&amp;t=WVATCPC4yEAuLnKl-1"
+                    target="_blank" rel="noopener">View prototype <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sunnah -->
+          <article class="project-entry project-entry--flip reveal" id="project-sunnah">
+            <header class="project-entry__head">
+              <span class="project-index">04</span>
+              <div class="project-entry__title">
+                <h3>Sunnah App</h3>
+                <span class="project-role">Android App — UI/UX &amp; Development</span>
+              </div>
+              <span class="project-tag">Android · Design &amp; build</span>
+            </header>
+            <div class="project-entry__body">
+              <figure class="project-visual project-visual--sunnah">
+                <span class="sunnah-word" aria-hidden="true">SUNNAH</span>
+                <span class="project-visual__label">Android</span>
+                <img src="src/images/Sunnah.png" loading="lazy" decoding="async"
+                  alt="Sunnah app icon: gold calligraphy on a dark navy circle.">
+              </figure>
+              <div class="project-details">
+                <dl class="case-study">
+                  <div class="case-row">
+                    <dt>Problem</dt>
+                    <dd>Existing apps for Sunnah practices were cluttered and hard to navigate, with no clean, modern
+                      interface for daily use.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>My role</dt>
+                    <dd>Designed and developed the entire Android app — UX research, UI design, full-stack development
+                      and deployment. Proof that I understand developer constraints firsthand.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Decisions</dt>
+                    <dd>A minimal, distraction-free interface with clear hierarchy, one-handed thumb-friendly
+                      navigation and offline-first behaviour for low-bandwidth environments.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Design → code</dt>
+                    <dd>Every Figma component maps directly to Android XML layouts — no design–code gap, because I
+                      built what I designed.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a class="inline-link"
+                    href="https://github.com/TassainRasool/SunnahApp/releases/download/v1.1.1/Sunnah.apk" target="_blank"
+                    rel="noopener">Download APK <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HireWise -->
+          <article class="project-entry reveal" id="project-hirewise">
+            <header class="project-entry__head">
+              <span class="project-index">05</span>
+              <div class="project-entry__title">
+                <h3>HireWise — AI Resume Screening</h3>
+                <span class="project-role">Full-Stack AI Project — Designer &amp; Builder</span>
+              </div>
+              <span class="project-tag">AI SaaS · 0→1</span>
+            </header>
+            <div class="project-entry__body">
+              <figure class="project-visual project-visual--hirewise">
+                <img src="src/images/HireWise.png" loading="lazy" decoding="async"
+                  alt="HireWise product banner: AI resume screening agent, fully automated resume scoring.">
+              </figure>
+              <div class="project-details">
+                <dl class="case-study">
+                  <div class="case-row">
+                    <dt>The story</dt>
+                    <dd>I didn't just design HireWise — I built it. As the sole designer and developer I took it from 0
+                      to live: UX research, UI design, full-stack development and Razorpay integration.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>What it does</dt>
+                    <dd>A fully automated recruitment tool that scores resumes 0–100 using AI and emails detailed
+                      reports to recruiters. Recruiters post a job, share a unique application link, and HireWise does
+                      the rest.</dd>
+                  </div>
+                  <div class="case-row">
+                    <dt>Technical</dt>
+                    <dd>Duplicate prevention, plan-based usage limits and Razorpay payments. Built with a React
+                      frontend, Node.js backend and the OpenAI API for intelligent resume scoring.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a class="inline-link" href="https://tryhirewise.netlify.app" target="_blank" rel="noopener">Visit live
+                    site <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════ Skills ═══════════ -->
+      <section class="section skills" id="skills" aria-labelledby="skills-title">
+        <div class="section-eyebrow reveal">
+          <span>03 / Toolkit</span>
+          <span class="eyebrow-mid">Figma · Design systems · RTL</span>
+          <span class="mark" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="split-layout">
+          <div class="split-intro reveal">
+            <h2 id="skills-title">What I<br>work with.</h2>
+            <p>Six areas I switch between daily — from the first research call to the final redline. Every craft skill
+              is backed by documentation and developer handoff.</p>
+            <a class="inline-link" href="#work">See it in the work <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <ol class="skill-list">
+            <li class="skill-row reveal">
+              <span class="service-num">01</span>
+              <div class="skill-main">
+                <h3>Design</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">Design Systems</span>
+                  <span class="skill-tag">UI/UX Design</span>
+                  <span class="skill-tag">Wireframing</span>
+                  <span class="skill-tag">Prototyping</span>
+                  <span class="skill-tag">High-fidelity Mockups</span>
+                  <span class="skill-tag">RTL / Multilingual UX</span>
+                </div>
+              </div>
+            </li>
+            <li class="skill-row reveal" style="--d:.06s">
+              <span class="service-num">02</span>
+              <div class="skill-main">
+                <h3>Tools</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">Figma — Auto-layout, Variants, Variables</span>
+                  <span class="skill-tag">Sketch</span>
+                  <span class="skill-tag">Adobe</span>
+                </div>
+              </div>
+            </li>
+            <li class="skill-row reveal" style="--d:.12s">
+              <span class="service-num">03</span>
+              <div class="skill-main">
+                <h3>Process</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">UX Research</span>
+                  <span class="skill-tag">User Flows</span>
+                  <span class="skill-tag">UI Audits</span>
+                  <span class="skill-tag">Design Documentation</span>
+                  <span class="skill-tag">Developer Handoff</span>
+                </div>
+              </div>
+            </li>
+            <li class="skill-row reveal" style="--d:.18s">
+              <span class="service-num">04</span>
+              <div class="skill-main">
+                <h3>Research</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">User Interviews</span>
+                  <span class="skill-tag">Usability Testing</span>
+                  <span class="skill-tag">A/B Testing</span>
+                  <span class="skill-tag">Journey Mapping</span>
+                </div>
+              </div>
+            </li>
+            <li class="skill-row reveal" style="--d:.24s">
+              <span class="service-num">05</span>
+              <div class="skill-main">
+                <h3>Frontend</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">HTML/CSS</span>
+                  <span class="skill-tag">Responsive Design</span>
+                  <span class="skill-tag">React Basics</span>
+                  <span class="skill-tag">Design Handoff</span>
+                </div>
+              </div>
+            </li>
+            <li class="skill-row reveal" style="--d:.3s">
+              <span class="service-num">06</span>
+              <div class="skill-main">
+                <h3>UX Competencies</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">Accessibility (WCAG)</span>
+                  <span class="skill-tag">Component Auditing</span>
+                  <span class="skill-tag">Stakeholder Presentations</span>
+                  <span class="skill-tag">Design QA &amp; Redlines</span>
+                  <span class="skill-tag">Usability Heuristics</span>
+                  <span class="skill-tag">Cross-functional Collaboration</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ═══════════ Resume ═══════════ -->
+      <section class="section resume" id="resume" aria-labelledby="resume-title">
+        <div class="section-eyebrow reveal">
+          <span>04 / Resume</span>
+          <span class="eyebrow-mid">4+ years · Open to work</span>
+          <span class="mark" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="section-heading reveal">
+          <h2 id="resume-title">Professional<br>profile</h2>
+          <p class="section-note">The one-page version — enterprise systems, RTL craft and production-ready handoff.
+          </p>
+        </div>
+
+        <div class="resume-card reveal">
+          <div class="resume-side">
+            <div class="resume-photo-wrap">
+              <img class="resume-photo" src="src/images/DP.jpg" loading="lazy" decoding="async"
+                alt="Portrait of Tassain Rasool Malik.">
+              <span class="resume-badge"><i aria-hidden="true"></i> Open to work</span>
             </div>
             <h3 class="resume-name">Tassain Rasool Malik</h3>
-            <div class="resume-handle">
-              <span>@tassainrasool</span>
-              <span class="resume-dot">.</span>
-              <span>India</span>
-            </div>
+            <p class="resume-handle">@tassainrasool <span>·</span> India</p>
             <p class="resume-role">UI/UX Designer</p>
-            <div class="resume-exp-row">
-              <span class="resume-years">4+ years</span>
-              <span class="resume-exp-label">Experience Includes:</span>
+            <div class="resume-exp">
+              <span class="resume-years">4<sup>+</sup></span>
+              <span class="resume-exp-label">Years of<br>experience</span>
             </div>
-            <div class="resume-logos">
-              <div class="resume-logo" style="background:transparent;overflow:hidden"><img src="src/images/figma.png"
-                  alt="Figma" style="width:100%;height:100%;object-fit:contain"></div>
-              <div class="resume-logo" style="background:transparent;overflow:hidden"><img src="src/images/sketch.png"
-                  alt="Sketch" style="width:100%;height:100%;object-fit:contain"></div>
+            <div class="resume-logos" aria-label="Tools I use">
+              <span class="resume-logo"><img src="src/images/figma.png" alt="Figma"></span>
+              <span class="resume-logo"><img src="src/images/sketch.png" alt="Sketch"></span>
             </div>
-            <a class="resume-dl-btn" href="src/files/UIUX.pdf" download>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              Download Resume
+            <a class="resume-dl" href="src/files/UIUX.pdf" download>
+              <span>Download résumé</span>
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
+
           <div class="resume-main">
-            <div class="resume-about">
+            <div class="resume-block">
               <h4>About</h4>
               <p>Mid-level UI/UX Designer specializing in enterprise design systems, RTL/multilingual UX, and
                 AI-integrated products. Shipped design for government-scale platforms (G20 India), energy sector SaaS
-                (SHV Energy), and built AI-powered tools from scratch. Bridges design and development &mdash; thinks in
+                (SHV Energy), and built AI-powered tools from scratch. Bridges design and development — thinks in
                 components, speaks developer language, and delivers production-ready handoffs.</p>
             </div>
-            <div class="resume-section">
-              <h4>Core Skills</h4>
+            <div class="resume-block">
+              <h4>Core skills</h4>
               <div class="resume-tags">
                 <span>Design Systems</span><span>UI/UX</span><span>Figma</span>
                 <span>Prototyping</span><span>RTL UX</span><span>Wireframing</span>
@@ -603,695 +568,333 @@
                 <span>Accessibility (WCAG)</span><span>Design QA</span><span>Stakeholder Presentations</span>
               </div>
             </div>
+            <div class="resume-block">
+              <h4>Experience includes</h4>
+              <ul class="resume-list">
+                <li>
+                  <span class="resume-list__name">G20 India</span>
+                  <span class="resume-list__role">Design support engineer &amp; UI designer</span>
+                </li>
+                <li>
+                  <span class="resume-list__name">SHV Energy</span>
+                  <span class="resume-list__role">UI/UX team member — enterprise SaaS</span>
+                </li>
+                <li>
+                  <span class="resume-list__name">Independent projects</span>
+                  <span class="resume-list__role">Kashmiri Essence · Sunnah · HireWise</span>
+                </li>
+              </ul>
+            </div>
+            <div class="resume-block resume-block--row">
+              <div>
+                <h4>Focus</h4>
+                <p class="mini">Design systems · RTL UX · AI products · Enterprise SaaS</p>
+              </div>
+              <div>
+                <h4>Availability</h4>
+                <p class="mini">Full-time · Contract · Remote &amp; hybrid</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ═══════════ Connect ═══════════ -->
-  <section id="connect" class="screen">
-    <div class="floating-dots">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="screen-body">
-
-      <!-- My Process Section -->
-      <div class="process-section">
-        <div class="section-label">My Process</div>
-        <h2 class="section-title">How I Approach Design</h2>
-        <div class="process-steps-grid">
-          <div class="process-step-card">
-            <div class="process-step-number">01</div>
-            <h3>Discover</h3>
-            <p>I start with stakeholder interviews and a UX audit of the existing product to find gaps before opening
-              Figma.</p>
-          </div>
-          <div class="process-step-card">
-            <div class="process-step-number">02</div>
-            <h3>Define</h3>
-            <p>I synthesize research into user personas, journey maps, and clear problem statements that align the team.
-            </p>
-          </div>
-          <div class="process-step-card">
-            <div class="process-step-number">03</div>
-            <h3>Design</h3>
-            <p>Low-fi wireframes first, then iterate to high-fidelity. I build components, not just screens &mdash;
-              everything maps to a system.</p>
-          </div>
-          <div class="process-step-card">
-            <div class="process-step-number">04</div>
-            <h3>Test</h3>
-            <p>Usability testing with real users. I watch them struggle, then fix what's broken. No ego, just evidence.
-            </p>
-          </div>
-          <div class="process-step-card">
-            <div class="process-step-number">05</div>
-            <h3>Deliver</h3>
-            <p>Production-ready handoffs with redlines, tokens, and dev documentation. I speak developer language
-              because I code too.</p>
-          </div>
+      <!-- ═══════════ Process ═══════════ -->
+      <section class="section process" id="process" aria-labelledby="process-title">
+        <div class="section-eyebrow reveal">
+          <span>05 / Process</span>
+          <span class="eyebrow-mid">From audit to handoff</span>
+          <span class="mark" aria-hidden="true">✳</span>
         </div>
-      </div>
 
+        <div class="split-layout">
+          <div class="split-intro reveal">
+            <h2 id="process-title">How I<br>approach design.</h2>
+            <p>Research first, then pixels. Every deliverable is built to be handed off — not just presented. Here's the
+              loop I run from kickoff to launch.</p>
+            <a class="inline-link" href="mailto:trm.uiux@gmail.com">Start a project <span aria-hidden="true">↗</span></a>
+          </div>
 
+          <ol class="process-list">
+            <li class="process-row reveal">
+              <span class="service-num">01</span>
+              <div>
+                <h3>Discover</h3>
+                <p>Stakeholder interviews and a UX audit of the existing product to find the gaps before opening Figma.
+                </p>
+              </div>
+            </li>
+            <li class="process-row reveal" style="--d:.06s">
+              <span class="service-num">02</span>
+              <div>
+                <h3>Define</h3>
+                <p>Synthesize research into personas, journey maps and one clear problem statement that aligns the team.
+                </p>
+              </div>
+            </li>
+            <li class="process-row reveal" style="--d:.12s">
+              <span class="service-num">03</span>
+              <div>
+                <h3>Design</h3>
+                <p>Low-fi wireframes first, then high-fidelity. I build components, not one-off screens — everything
+                  maps to a system.</p>
+              </div>
+            </li>
+            <li class="process-row reveal" style="--d:.18s">
+              <span class="service-num">04</span>
+              <div>
+                <h3>Test</h3>
+                <p>Usability testing with real users. Watch where they struggle, fix what's broken. No ego, just
+                  evidence.</p>
+              </div>
+            </li>
+            <li class="process-row reveal" style="--d:.24s">
+              <span class="service-num">05</span>
+              <div>
+                <h3>Deliver</h3>
+                <p>Production-ready handoffs with redlines, tokens and dev documentation. I speak developer language
+                  because I code too.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-      <!-- What I'm Open To Section -->
-      <div class="open-to-section">
-        <div class="section-label">What I'm Open To</div>
-        <h2 class="section-title">Let's Work Together</h2>
-        <div class="open-to-grid">
-          <div class="open-to-card">
+      <!-- ═══════════ Collaborate ═══════════ -->
+      <section class="section collaborate" id="collaborate" aria-labelledby="collaborate-title">
+        <div class="section-eyebrow reveal">
+          <span>06 / Collaborate</span>
+          <span class="eyebrow-mid">Full-time · Contract · Freelance</span>
+          <span class="mark" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="section-heading reveal">
+          <h2 id="collaborate-title">Let's work<br>together.</h2>
+          <p class="section-note">The short version of what I'm looking for, where I am, and when I can start.</p>
+        </div>
+
+        <div class="open-grid reveal">
+          <div class="open-card">
             <h4>Roles</h4>
-            <p>Full-time roles | Contract/Freelance | Remote &amp; Hybrid</p>
+            <p>Full-time roles<br>Contract / freelance<br>Remote &amp; hybrid</p>
           </div>
-          <div class="open-to-card">
+          <div class="open-card">
             <h4>Interests</h4>
-            <p>Product Design | Design Systems | AI Products | Fintech | SaaS</p>
+            <p>Product design<br>Design systems<br>AI products · Fintech · SaaS</p>
           </div>
-          <div class="open-to-card">
+          <div class="open-card">
             <h4>Location</h4>
-            <p>India (open to relocation)</p>
+            <p>India<br>Open to relocation</p>
           </div>
-          <div class="open-to-card">
+          <div class="open-card">
             <h4>Availability</h4>
-            <p>Available immediately</p>
+            <p>Available<br>immediately</p>
           </div>
         </div>
-      </div>
 
-      <!-- Enterprise Case Studies (Password Protected) -->
-      <div class="enterprise-section">
-        <div class="section-label">Enterprise Work</div>
-        <h2 class="section-title">Confidential Projects</h2>
-        <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:16px;">Some enterprise projects are under NDA.
-          Full case studies available upon request.</p>
-        <div class="enterprise-grid">
-          <div class="enterprise-card">
-            <div class="enterprise-card-header">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              <h4>G20 India &mdash; Full Case Study</h4>
-            </div>
-            <p>Government-scale design system, multilingual UX, and RTL interfaces. NDA-compliant summary available.</p>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trm.uiux@gmail.com&subject=Request%20Access%20-%20G20%20Case%20Study"
-              target="_blank" class="btn small outline">Request Access</a>
+        <div class="enterprise reveal">
+          <div class="enterprise-head">
+            <h3>Enterprise work</h3>
+            <p>Some enterprise projects are under NDA. Full case studies available on request.</p>
           </div>
-          <div class="enterprise-card">
-            <div class="enterprise-card-header">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              <h4>SHV Energy &mdash; Full Case Study</h4>
+          <div class="enterprise-grid">
+            <div class="enterprise-card">
+              <div class="enterprise-card__head">
+                <span class="lock" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+                <span class="micro">Confidential</span>
+              </div>
+              <h4>G20 India — full case study</h4>
+              <p>Government-scale design system, multilingual UX and RTL interfaces. NDA-compliant summary available.
+              </p>
+              <a class="inline-link"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=trm.uiux@gmail.com&amp;subject=Request%20Access%20-%20G20%20Case%20Study"
+                target="_blank" rel="noopener">Request access <span aria-hidden="true">↗</span></a>
             </div>
-            <p>Enterprise SaaS design system with 50+ components. Detailed handoff documentation and process.</p>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trm.uiux@gmail.com&subject=Request%20Access%20-%20SHV%20Case%20Study"
-              target="_blank" class="btn small outline">Request Access</a>
+            <div class="enterprise-card">
+              <div class="enterprise-card__head">
+                <span class="lock" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+                <span class="micro">Confidential</span>
+              </div>
+              <h4>SHV Energy — full case study</h4>
+              <p>Enterprise SaaS design system with 50+ components. Detailed handoff documentation and process.</p>
+              <a class="inline-link"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=trm.uiux@gmail.com&amp;subject=Request%20Access%20-%20SHV%20Case%20Study"
+                target="_blank" rel="noopener">Request access <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="section-divider"></div>
-      <div class="section-label">Connect</div>
-      <div class="screen-body-center">
-        <h2 class="section-title">Let's build something&nbsp;together</h2>
-        <p class="connect-text">Have a project in mind or just want to connect? Drop a message and I'll get back to you.
-        </p>
+      <!-- ═══════════ Contact ═══════════ -->
+      <section class="contact" id="connect" aria-labelledby="contact-title">
+        <div class="contact-inner">
+          <div class="section-eyebrow reveal">
+            <span>07 / Contact</span>
+            <span class="availability"><i aria-hidden="true"></i> Available immediately</span>
+          </div>
 
-        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xeoyzepo" method="POST">
-          <div class="form-row">
-            <input type="text" name="name" placeholder="Your name" required>
-          </div>
-          <div class="form-row">
-            <input type="email" name="email" placeholder="Your email" required>
-          </div>
-          <div class="form-row">
-            <textarea name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
-          </div>
-          <button class="btn primary" type="submit">Send Message</button>
-        </form>
+          <p class="contact-kicker reveal">Have a project in mind?</p>
+          <a class="contact-big reveal" id="contact-title" href="mailto:trm.uiux@gmail.com">Let's talk <span
+              aria-hidden="true">↗</span></a>
 
-        <div class="social-links">
-          <a href="https://linkedin.com/in/tassainrasool" target="_blank" class="social-link" aria-label="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
-          </a>
-          <a href="mailto:trm.uiux@gmail.com" class="social-link" aria-label="Email">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-          </a>
-          <a href="https://github.com/TassainRasool" target="_blank" class="social-link" aria-label="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-            </svg>
-          </a>
+          <div class="contact-grid reveal" style="--d:.1s">
+            <a class="mail" href="mailto:trm.uiux@gmail.com">trm.uiux@gmail.com</a>
+            <div class="socials">
+              <a href="https://linkedin.com/in/tassainrasool" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/TassainRasool" target="_blank" rel="noopener">GitHub</a>
+              <a href="src/files/UIUX.pdf" download>Résumé</a>
+            </div>
+            <span class="contact-loc">India<br>20.5937° N, 78.9629° E</span>
+          </div>
+
+          <div class="contact-form-wrap reveal" style="--d:.16s">
+            <div class="contact-form-head">
+              <h3>Start a conversation.</h3>
+              <p>Tell me about the product, the team and the timeline. I usually reply within a day.</p>
+            </div>
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/xeoyzepo" method="POST">
+              <div class="field">
+                <label for="form-name">Name</label>
+                <input id="form-name" type="text" name="name" autocomplete="name" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="form-email">Email</label>
+                <input id="form-email" type="email" name="email" autocomplete="email" placeholder="you@company.com"
+                  required>
+              </div>
+              <div class="field field--full">
+                <label for="form-message">Project</label>
+                <textarea id="form-message" name="message" rows="4" placeholder="What are you building?"
+                  required></textarea>
+              </div>
+              <button class="submit-btn" type="submit">
+                <span>Send message</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Playground -->
+          <div class="play reveal" id="play">
+            <div class="play-head">
+              <span class="micro">Interactive</span>
+              <div>
+                <h3>Play a little.</h3>
+                <p>Two chill interactive experiences for curious visitors. No scores, no rules — just vibe.</p>
+              </div>
+            </div>
+
+            <div class="play-tabs" role="tablist" aria-label="Interactive experiments">
+              <button class="play-tab is-active" type="button" role="tab" aria-selected="true" id="tab-particles"
+                aria-controls="panel-particles" data-play-tab="particles">Particles</button>
+              <button class="play-tab" type="button" role="tab" aria-selected="false" id="tab-doodle"
+                aria-controls="panel-doodle" data-play-tab="doodle">Doodle wall</button>
+            </div>
+
+            <div class="play-panel is-active" id="panel-particles" role="tabpanel" aria-labelledby="tab-particles"
+              data-play-panel="particles">
+              <div class="play-ctrl">
+                <span class="micro">Colour</span>
+                <div class="swatches" role="group" aria-label="Particle colour">
+                  <button class="swatch is-active" type="button" style="--sw:#e84b1b" data-color="#e84b1b"
+                    aria-label="Orange"></button>
+                  <button class="swatch" type="button" style="--sw:#f9a825" data-color="#f9a825"
+                    aria-label="Gold"></button>
+                  <button class="swatch" type="button" style="--sw:#90df8d" data-color="#90df8d"
+                    aria-label="Green"></button>
+                  <button class="swatch" type="button" style="--sw:#fff3e6" data-color="#fff3e6"
+                    aria-label="Cream"></button>
+                  <button class="swatch" type="button" style="--sw:#ff8c42" data-color="#ff8c42"
+                    aria-label="Amber"></button>
+                </div>
+              </div>
+              <div class="play-canvas-wrap">
+                <canvas id="cv-particles" width="800" height="360"
+                  aria-label="Interactive particle network that follows the pointer"></canvas>
+              </div>
+              <p class="play-hint">Move your mouse — particles follow your cursor</p>
+            </div>
+
+            <div class="play-panel" id="panel-doodle" role="tabpanel" aria-labelledby="tab-doodle"
+              data-play-panel="doodle">
+              <div class="play-ctrl">
+                <span class="micro">Colour</span>
+                <div class="swatches" role="group" aria-label="Doodle colour">
+                  <button class="swatch is-active" type="button" style="--sw:#e84b1b" data-color="#e84b1b"
+                    aria-label="Orange"></button>
+                  <button class="swatch" type="button" style="--sw:#f9a825" data-color="#f9a825"
+                    aria-label="Gold"></button>
+                  <button class="swatch" type="button" style="--sw:#90df8d" data-color="#90df8d"
+                    aria-label="Green"></button>
+                  <button class="swatch" type="button" style="--sw:#fff3e6" data-color="#fff3e6"
+                    aria-label="Cream"></button>
+                  <button class="play-btn" type="button" data-doodle-clear>Clear</button>
+                  <button class="play-btn" type="button" data-doodle-save>Save image</button>
+                </div>
+              </div>
+              <div class="play-canvas-wrap">
+                <canvas id="cv-doodle" width="800" height="360"
+                  aria-label="Doodle canvas — draw with your pointer"></canvas>
+              </div>
+              <p class="play-hint">Draw anything — leave a little mark</p>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div style="margin-top:60px;width:100%;max-width:1100px;margin-left:auto;margin-right:auto">
-        <section id="play" style="padding:0;max-width:none;margin:0">
-          <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.45;margin-bottom:10px;">
-            Interactive</p>
-          <h2 style="font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.1;margin-bottom:6px;">Play a little.
-          </h2>
-          <p style="font-size:13px;opacity:.55;margin-bottom:24px;max-width:360px;line-height:1.6;">Two chill
-            interactive experiences for curious visitors. No scores, no rules — just vibe.</p>
-
-          <div style="display:flex;gap:8px;margin-bottom:18px;">
-            <button class="pg-tab pg-active" onclick="pgSwitch('particles',this)">🌊 Particles</button>
-            <button class="pg-tab" onclick="pgSwitch('doodle',this)">🌿 Doodle wall</button>
-          </div>
-
-          <div id="pg-particles" class="pg-panel pg-show">
-            <div class="pg-ctrl">
-              <span style="font-size:12px;opacity:.5;">Color:</span>
-              <span class="pg-dot pg-dot-sel" style="background:#7F77DD" onclick="setPColor(this,'#7F77DD')"></span>
-              <span class="pg-dot" style="background:#1D9E75" onclick="setPColor(this,'#1D9E75')"></span>
-              <span class="pg-dot" style="background:#D85A30" onclick="setPColor(this,'#D85A30')"></span>
-              <span class="pg-dot" style="background:#378ADD" onclick="setPColor(this,'#378ADD')"></span>
-              <span class="pg-dot" style="background:#D4537E" onclick="setPColor(this,'#D4537E')"></span>
-            </div>
-            <div class="pg-canvas-wrap"><canvas id="cv-particles"></canvas></div>
-            <p class="pg-hint">Move your mouse — particles follow your cursor</p>
-          </div>
-
-          <div id="pg-doodle" class="pg-panel">
-            <div class="pg-ctrl">
-              <span style="font-size:12px;opacity:.5;">Color:</span>
-              <span class="pg-dot pg-dot-sel" style="background:#e0e0e0" onclick="setDColor(this,'#e0e0e0')"></span>
-              <span class="pg-dot" style="background:#7F77DD" onclick="setDColor(this,'#7F77DD')"></span>
-              <span class="pg-dot" style="background:#1D9E75" onclick="setDColor(this,'#1D9E75')"></span>
-              <span class="pg-dot" style="background:#D85A30" onclick="setDColor(this,'#D85A30')"></span>
-              <span class="pg-dot" style="background:#D4537E" onclick="setDColor(this,'#D4537E')"></span>
-              <button class="pg-btn" onclick="clearDoodle()" style="margin-left:auto;">Clear</button>
-              <button class="pg-btn" onclick="saveDoodle()">Save Image</button>
-            </div>
-            <div class="pg-canvas-wrap"><canvas id="cv-doodle" style="cursor:crosshair;"></canvas></div>
-            <p class="pg-hint">Draw anything — leave a little mark</p>
-          </div>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <style>
-    .pg-tab {
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: transparent;
-      color: rgba(255, 255, 255, 0.5);
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-
-    .pg-tab:hover {
-      color: rgba(255, 255, 255, 0.85);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .pg-tab.pg-active {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-
-    .pg-panel {
-      display: none;
-    }
-
-    .pg-panel.pg-show {
-      display: block;
-    }
-
-    .pg-panel canvas {
-      display: block;
-      width: 100%;
-    }
-
-    .pg-canvas-wrap {
-      background: rgba(15, 14, 23, 0.45);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .pg-canvas-wrap canvas {
-      border-radius: 0;
-      border: none;
-    }
-
-    .pg-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pg-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      cursor: pointer;
-      border: 2px solid transparent;
-      display: inline-block;
-      transition: border 0.1s;
-    }
-
-    .pg-dot.pg-dot-sel {
-      border-color: #fff;
-    }
-
-    .pg-btn {
-      font-size: 12px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: transparent;
-      color: rgba(255, 255, 255, 0.7);
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-
-    .pg-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-    }
-
-    .pg-hint {
-      font-size: 12px;
-      opacity: 0.35;
-      margin-top: 10px;
-      text-align: center;
-    }
-  </style>
-
-  <!-- ═══════════ Mini Card ═══════════ -->
-  <div class="mini-card" id="miniCard">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-      stroke-linecap="round">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
+        <footer class="site-footer">
+          <span class="footer-brand">Tassain Rasool<sup>®</sup></span>
+          <span>©2022 Tassain Rasool Malik</span>
+          <a class="to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        </footer>
+      </section>
+    </main>
   </div>
 
+  <!-- ═══════════ Full-screen menu ═══════════ -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true" inert>
+    <div class="menu__head">
+      <span class="brand">Tassain<sup>®</sup></span>
+      <button class="menu-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
+    </div>
 
+    <nav class="menu__nav" aria-label="Menu">
+      <a href="#home"><span>Home</span><em>01</em></a>
+      <a href="#about"><span>About</span><em>02</em></a>
+      <a href="#work"><span>Work</span><em>03</em></a>
+      <a href="#skills"><span>Skills</span><em>04</em></a>
+      <a href="#resume"><span>Resume</span><em>05</em></a>
+      <a href="#process"><span>Process</span><em>06</em></a>
+      <a href="#connect"><span>Contact</span><em>07</em></a>
+    </nav>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var scene = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 200);
-      camera.position.set(0, 0, 30);
-      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setClearColor(0x050510, 1);
-      var canvas = renderer.domElement;
-      canvas.id = 'three-canvas';
-      document.body.prepend(canvas);
-      var clock = new THREE.Clock();
+    <div class="menu__foot">
+      <div>
+        <span class="menu__label">New business</span>
+        <a href="mailto:trm.uiux@gmail.com">trm.uiux@gmail.com</a>
+      </div>
+      <div class="menu__socials">
+        <a href="https://linkedin.com/in/tassainrasool" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TassainRasool" target="_blank" rel="noopener">GitHub</a>
+        <a href="src/files/UIUX.pdf" download>Résumé</a>
+      </div>
+      <div>
+        <span class="menu__label">Local time — India</span>
+        <span class="menu__time" id="menuTime">—</span>
+      </div>
+    </div>
+  </div>
 
-      var ambient = new THREE.AmbientLight(0x6366f1, 0.4);
-      scene.add(ambient);
-
-      var light1 = new THREE.PointLight(0x7c3aed, 1.2, 60);
-      var light2 = new THREE.PointLight(0x4f46e5, 1.0, 60);
-      var light3 = new THREE.PointLight(0xa78bfa, 0.8, 60);
-      scene.add(light1, light2, light3);
-      light3.position.set(-8, 5, 10);
-
-      var colors = [0x7c3aed, 0x4f46e5, 0xa78bfa, 0xc4b5fd, 0x818cf8];
-      var geometries = [
-        new THREE.OctahedronGeometry(1.0),
-        new THREE.TetrahedronGeometry(1.2),
-        new THREE.IcosahedronGeometry(0.9),
-        new THREE.TorusGeometry(0.7, 0.3, 12, 18),
-        new THREE.ConeGeometry(1.0, 1.6, 6)
-      ];
-      var shapes = [];
-      for (var i = 0; i < 12; i++) {
-        var geo = geometries[i % geometries.length];
-        var isWire = (i + 1) % 3 === 0;
-        var mat = isWire
-          ? new THREE.MeshStandardMaterial({ color: colors[i % colors.length], wireframe: true, metalness: 0.7, roughness: 0.2 })
-          : new THREE.MeshStandardMaterial({ color: colors[i % colors.length], metalness: 0.7, roughness: 0.2, transparent: true, opacity: 0.55 });
-        var mesh = new THREE.Mesh(geo, mat);
-        var angle = (i / 12) * Math.PI * 2;
-        var radius = 18 + (i % 5) * 2.5;
-        mesh.position.x = Math.cos(angle) * radius;
-        mesh.position.z = Math.sin(angle) * radius;
-        mesh.position.y = (i - 6) * 2.5;
-        mesh.userData = { angle: angle, radius: radius, speed: 0.08 + Math.random() * 0.06, rotSpeed: { x: (Math.random() - 0.5) * 0.02, y: (Math.random() - 0.5) * 0.02 }, bob: Math.random() * Math.PI * 2 };
-        scene.add(mesh);
-        shapes.push(mesh);
-      }
-
-      var freeSpheres = [];
-      for (var i = 0; i < 8; i++) {
-        var sphereGeo = new THREE.SphereGeometry(0.3 + Math.random() * 0.5, 16, 16);
-        var sphereMat = new THREE.MeshStandardMaterial({
-          color: colors[i % colors.length],
-          metalness: 0.6,
-          roughness: 0.3,
-          transparent: true,
-          opacity: 0.4
-        });
-        var sphere = new THREE.Mesh(sphereGeo, sphereMat);
-        sphere.position.set((Math.random() - 0.5) * 50, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 40 - 10);
-        sphere.userData = {
-          driftX: (Math.random() - 0.5) * 0.02,
-          driftY: (Math.random() - 0.5) * 0.02,
-          driftZ: (Math.random() - 0.5) * 0.02,
-          rotSpeed: { x: (Math.random() - 0.5) * 0.01, y: (Math.random() - 0.5) * 0.01 }
-        };
-        scene.add(sphere);
-        freeSpheres.push(sphere);
-      }
-
-      var particleGeo = new THREE.BufferGeometry();
-      var pCount = 180;
-      var positions = new Float32Array(pCount * 3);
-      for (var i = 0; i < pCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 80;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 80;
-      }
-      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      var particleMat = new THREE.PointsMaterial({
-        color: 0xa78bfa,
-        size: 0.15,
-        transparent: true,
-        opacity: 0.5,
-        blending: THREE.AdditiveBlending
-      });
-      var particles = new THREE.Points(particleGeo, particleMat);
-      scene.add(particles);
-
-      var gridHelper = new THREE.GridHelper(80, 30, 0x6366f1, 0x4f46e5);
-      gridHelper.position.y = -18;
-      gridHelper.material.transparent = true;
-      gridHelper.material.opacity = 0.15;
-      scene.add(gridHelper);
-
-      function makeTextSprite(text) {
-        var canvas = document.createElement('canvas');
-        var ctx = canvas.getContext('2d');
-        var fontSize = text.length > 25 ? 18 : text.length > 15 ? 22 : 26;
-        canvas.width = Math.max(320, text.length * (fontSize * 0.65));
-        canvas.height = 56;
-        ctx.shadowColor = 'rgba(124,58,237,0.3)';
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = 'rgba(15,14,23,0.75)';
-        ctx.beginPath();
-        ctx.roundRect(4, 4, canvas.width - 8, canvas.height - 8, 24);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.strokeStyle = 'rgba(167,139,250,0.3)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.roundRect(4, 4, canvas.width - 8, canvas.height - 8, 24);
-        ctx.stroke();
-        ctx.fillStyle = '#c4b5fd';
-        ctx.font = 'bold ' + fontSize + 'px system-ui, -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(text, canvas.width / 2, canvas.height / 2);
-        var tex = new THREE.CanvasTexture(canvas);
-        tex.needsUpdate = true;
-        var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.7 });
-        var sprite = new THREE.Sprite(mat);
-        sprite.scale.set(canvas.width / 60, 0.9, 1);
-        return sprite;
-      }
-
-      var skillNames = ['User Interface (UI) Design', 'User Experience (UX) Design', 'Wireframing', 'Prototyping Interaction', 'Information Architecture', 'Usability Testing', 'User Research', 'Visual Design', 'User Journeys', 'High-Fidelity UI Design', 'Component Libraries', 'UI Audits', 'Multilingual & RTL UX', 'Developer Handoff', 'Redlines', 'Design Documentation', 'Accessibility Design (WCAG)', 'Component Auditing', 'Stakeholder Presentations', 'Design QA & Redlines', 'Usability Heuristics', 'Cross-functional Collaboration', 'Figma (Auto-layout, Variants, Variables)', 'Sketch', 'Adobe'];
-      var skillSprites = [];
-      for (var i = 0; i < skillNames.length; i++) {
-        var sprite = makeTextSprite(skillNames[i]);
-        var a = (i / skillNames.length) * Math.PI * 2 + Math.random() * 0.5;
-        var r = 16 + (i % 4) * 4;
-        sprite.position.x = Math.cos(a) * r;
-        sprite.position.z = Math.sin(a) * r;
-        sprite.position.y = (i - skillNames.length / 2) * 3.2;
-        sprite.userData = { angle: a, radius: r, speed: 0.03 + Math.random() * 0.03, bob: Math.random() * Math.PI * 2, bobSpeed: 0.2 + Math.random() * 0.2 };
-        scene.add(sprite);
-        skillSprites.push(sprite);
-      }
-
-      function makeIconSprite(path) {
-        var tex = new THREE.TextureLoader().load(path);
-        var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.7 });
-        var sprite = new THREE.Sprite(mat);
-        sprite.scale.set(2, 2, 1);
-        return sprite;
-      }
-
-      var iconSprites = [];
-      ['figma.png', 'sketch.png'].forEach(function (file, i) {
-        var sprite = makeIconSprite('src/images/' + file);
-        var a = (i / 2) * Math.PI * 2;
-        var r = 14;
-        sprite.position.x = Math.cos(a) * r;
-        sprite.position.z = Math.sin(a) * r;
-        sprite.position.y = 0;
-        sprite.userData = { angle: a, radius: r, speed: 0.04, bob: Math.random() * Math.PI * 2 };
-        scene.add(sprite);
-        iconSprites.push(sprite);
-      });
-
-      var mouse = { x: 0, y: 0 };
-      var target = { x: 0, y: 0 };
-      var scrollY = 0;
-
-      document.addEventListener('mousemove', function (e) {
-        mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-        mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-      });
-
-      document.addEventListener('scroll', function () {
-        scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      });
-
-      window.addEventListener('resize', function () {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        var time = clock.getElapsedTime();
-
-        target.x = mouse.x * 3 + scrollY * 0.004;
-        target.y = mouse.y * 2 - scrollY * 0.002;
-        camera.position.x += (target.x - camera.position.x) * 0.03;
-        camera.position.y += (target.y - camera.position.y) * 0.03;
-        camera.lookAt(0, 0, 0);
-
-        for (var i = 0; i < shapes.length; i++) {
-          var m = shapes[i];
-          var d = m.userData;
-          d.angle += d.speed * 0.008;
-          m.position.x = Math.cos(d.angle) * d.radius;
-          m.position.z = Math.sin(d.angle) * d.radius;
-          m.position.y = (i - 6) * 2.5 + Math.sin(time * 0.5 + d.bob) * 1.2;
-          m.rotation.x += d.rotSpeed.x;
-          m.rotation.y += d.rotSpeed.y;
-        }
-
-        for (var i = 0; i < skillSprites.length; i++) {
-          var s = skillSprites[i];
-          var sd = s.userData;
-          sd.angle += sd.speed * 0.005;
-          s.position.x = Math.cos(sd.angle) * sd.radius;
-          s.position.z = Math.sin(sd.angle) * sd.radius;
-          s.position.y = (i - skillSprites.length / 2) * 3.2 + Math.sin(time * sd.bobSpeed + sd.bob) * 1.5;
-        }
-
-        for (var i = 0; i < iconSprites.length; i++) {
-          var isp = iconSprites[i];
-          var id = isp.userData;
-          id.angle += id.speed * 0.006;
-          isp.position.x = Math.cos(id.angle) * id.radius;
-          isp.position.z = Math.sin(id.angle) * id.radius;
-          isp.position.y = (i - iconSprites.length / 2) * 3.8 + Math.sin(time * 0.4 + id.bob) * 1.2;
-        }
-
-        for (var i = 0; i < freeSpheres.length; i++) {
-          var fs = freeSpheres[i];
-          var fd = fs.userData;
-          fs.position.x += fd.driftX;
-          fs.position.y += fd.driftY;
-          fs.position.z += fd.driftZ;
-          if (fs.position.x > 25) fd.driftX = -Math.abs(fd.driftX);
-          if (fs.position.x < -25) fd.driftX = Math.abs(fd.driftX);
-          if (fs.position.y > 15) fd.driftY = -Math.abs(fd.driftY);
-          if (fs.position.y < -15) fd.driftY = Math.abs(fd.driftY);
-          if (fs.position.z > 30) fd.driftZ = -Math.abs(fd.driftZ);
-          if (fs.position.z < -30) fd.driftZ = Math.abs(fd.driftZ);
-          fs.rotation.x += fd.rotSpeed.x;
-          fs.rotation.y += fd.rotSpeed.y;
-        }
-
-        var pos = particles.geometry.attributes.position.array;
-        for (var i = 0; i < pCount; i++) {
-          pos[i * 3 + 1] += 0.008;
-          if (pos[i * 3 + 1] > 20) pos[i * 3 + 1] = -20;
-        }
-        particles.geometry.attributes.position.needsUpdate = true;
-
-        light1.position.x = Math.sin(time * 0.3) * 18;
-        light1.position.y = Math.cos(time * 0.4) * 12;
-        light1.position.z = Math.cos(time * 0.3) * 18;
-        light2.position.x = Math.cos(time * 0.25) * 20;
-        light2.position.y = Math.sin(time * 0.35) * 10;
-        light2.position.z = Math.sin(time * 0.25) * 20;
-
-        gridHelper.position.z = (time * 2) % 80 * -1 * 0.015;
-
-        renderer.render(scene, camera);
-      }
-
-      animate();
-    });
-  </script>
-  <script src="src/js/main.js"></script>
-  <script>
-    setTimeout(function () {
-      var mainStack = document.getElementById('stack');
-      if (mainStack) mainStack.addEventListener('click', function (e) { e.stopPropagation(); }, true);
-      var stack = document.getElementById('skillStack');
-      if (!stack) return;
-      stack.addEventListener('click', function (e) { e.stopPropagation(); }, true);
-      stack.classList.add('fanned');
-      function check() {
-        var rect = document.getElementById('skills').getBoundingClientRect();
-        var inView = rect.top < window.innerHeight && rect.bottom > 0;
-        stack.classList.toggle('fanned', inView);
-      }
-      window.addEventListener('scroll', check);
-      check();
-    }, 1200);
-  </script>
-
-  <script>
-    (function () {
-      var CW = 800, CH = 360;
-      function setupCanvas(id) {
-        var cv = document.getElementById(id);
-        cv.width = CW; cv.height = CH;
-        return cv;
-      }
-      var pgState = { pInit: false, dInit: false, pColor: '#7F77DD', dColor: '#e0e0e0', dDrawing: false, dLast: null };
-      window.pgSwitch = function (name, btn) {
-        document.querySelectorAll('.pg-panel').forEach(function (p) { p.classList.remove('pg-show'); });
-        document.querySelectorAll('.pg-tab').forEach(function (t) { t.classList.remove('pg-active'); });
-        document.getElementById('pg-' + name).classList.add('pg-show');
-        btn.classList.add('pg-active');
-        if (name === 'particles' && !pgState.pInit) initParticles();
-        if (name === 'doodle' && !pgState.dInit) initDoodle();
-      };
-      window.setPColor = function (el, c) {
-        document.querySelectorAll('#pg-particles .pg-dot').forEach(function (d) { d.classList.remove('pg-dot-sel'); });
-        el.classList.add('pg-dot-sel');
-        pgState.pColor = c;
-      };
-      function initParticles() {
-        pgState.pInit = true;
-        var cv = setupCanvas('cv-particles'), ctx = cv.getContext('2d');
-        var mouse = { x: -999, y: -999 };
-        var pts = [];
-        for (var i = 0; i < 90; i++) pts.push({ x: Math.random() * CW, y: Math.random() * CH, vx: (Math.random() - .5) * .8, vy: (Math.random() - .5) * .8, r: 2 + Math.random() * 2 });
-        cv.addEventListener('mousemove', function (e) {
-          var r = cv.getBoundingClientRect();
-          mouse.x = (e.clientX - r.left) * (CW / r.width);
-          mouse.y = (e.clientY - r.top) * (CH / r.height);
-        });
-        cv.addEventListener('mouseleave', function () { mouse.x = -999; mouse.y = -999; });
-        (function loop() {
-          ctx.clearRect(0, 0, CW, CH);
-          pts.forEach(function (p) {
-            var dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.sqrt(dx * dx + dy * dy);
-            if (d < 130) { p.vx += dx / d * .4; p.vy += dy / d * .4; }
-            p.vx *= .96; p.vy *= .96;
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0) p.x = CW; if (p.x > CW) p.x = 0;
-            if (p.y < 0) p.y = CH; if (p.y > CH) p.y = 0;
-          });
-          pts.forEach(function (a, i) {
-            pts.slice(i + 1).forEach(function (b) {
-              var dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
-              if (d < 100) {
-                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-                ctx.strokeStyle = pgState.pColor + Math.floor((1 - d / 100) * 88).toString(16).padStart(2, '0');
-                ctx.lineWidth = .8; ctx.stroke();
-              }
-            });
-          });
-          pts.forEach(function (p) {
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = pgState.pColor; ctx.fill();
-          });
-          requestAnimationFrame(loop);
-        })();
-      }
-      initParticles();
-      window.setDColor = function (el, c) {
-        document.querySelectorAll('#pg-doodle .pg-dot').forEach(function (d) { d.classList.remove('pg-dot-sel'); });
-        el.classList.add('pg-dot-sel');
-        pgState.dColor = c;
-      };
-      window.clearDoodle = function () {
-        var cv = document.getElementById('cv-doodle'), ctx = cv.getContext('2d');
-        ctx.clearRect(0, 0, CW, CH);
-      };
-      window.saveDoodle = function () {
-        var cv = document.getElementById('cv-doodle');
-        var link = document.createElement('a');
-        link.download = 'doodle.png';
-        link.href = cv.toDataURL('image/png');
-        link.click();
-      };
-      function initDoodle() {
-        pgState.dInit = true;
-        var cv = setupCanvas('cv-doodle'), ctx = cv.getContext('2d');
-        ctx.clearRect(0, 0, CW, CH);
-        function pos(e) {
-          var r = cv.getBoundingClientRect();
-          if (e.touches) return { x: (e.touches[0].clientX - r.left) * (CW / r.width), y: (e.touches[0].clientY - r.top) * (CH / r.height) };
-          return { x: (e.clientX - r.left) * (CW / r.width), y: (e.clientY - r.top) * (CH / r.height) };
-        }
-        cv.addEventListener('mousedown', function (e) { pgState.dDrawing = true; pgState.dLast = pos(e); });
-        cv.addEventListener('mousemove', function (e) {
-          if (!pgState.dDrawing) return;
-          var p = pos(e);
-          ctx.beginPath(); ctx.moveTo(pgState.dLast.x, pgState.dLast.y); ctx.lineTo(p.x, p.y);
-          ctx.strokeStyle = pgState.dColor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          ctx.stroke(); pgState.dLast = p;
-        });
-        cv.addEventListener('mouseup', function () { pgState.dDrawing = false; pgState.dLast = null; });
-        cv.addEventListener('mouseleave', function () { pgState.dDrawing = false; });
-        cv.addEventListener('touchstart', function (e) { e.preventDefault(); pgState.dDrawing = true; pgState.dLast = pos(e); }, { passive: false });
-        cv.addEventListener('touchmove', function (e) { e.preventDefault(); if (!pgState.dDrawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(pgState.dLast.x, pgState.dLast.y); ctx.lineTo(p.x, p.y); ctx.strokeStyle = pgState.dColor; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); pgState.dLast = p; }, { passive: false });
-        cv.addEventListener('touchend', function () { pgState.dDrawing = false; });
-      }
-    })();
-  </script>
-
+  <script src="src/js/main.js?v=9"></script>
 </body>
 
 </html>

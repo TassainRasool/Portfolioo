@@ -1,5 +1,5 @@
 {
-  "name": "stack-of-cards",
+  "name": "tassain-rasool-portfolio",
   "private": true,
   "scripts": {
     "dev": "npx serve ."
