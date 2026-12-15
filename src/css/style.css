@@ -358,18 +358,18 @@ ul {
   left: 51%;
   z-index: 2;
   height: 118%;
-  aspect-ratio: 0.8;
+  aspect-ratio: 0.86;
   max-width: 78%;
   transform: translate(calc(-50% + (var(--mx) * 14px)), calc(var(--my) * 9px));
   transition: transform 1.2s var(--ease);
   will-change: transform;
   -webkit-mask-image:
     linear-gradient(to bottom, transparent 0%, #000 4%, #000 61%, transparent 98%),
-    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to bottom, transparent 0%, #000 4%, #000 61%, transparent 98%),
-    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -1319,7 +1319,9 @@ ul {
 .resume-card {
   display: grid;
   grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.28fr);
+  width: 100%;
   max-width: 1120px;
+  margin-inline: auto;
   background: var(--cream);
   color: var(--ink);
   box-shadow: 0 30px 70px rgba(76, 12, 0, 0.32);
@@ -2494,13 +2496,13 @@ ul {
     bottom: 7%;
     height: 70%;
     max-width: 100%;
-    aspect-ratio: 0.82;
+    aspect-ratio: 0.88;
     -webkit-mask-image:
       linear-gradient(to bottom, transparent 0%, #000 11%, #000 60%, transparent 97%),
-      linear-gradient(to right, transparent 0%, #000 17%, #000 83%, transparent 100%);
+      linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
     mask-image:
       linear-gradient(to bottom, transparent 0%, #000 11%, #000 60%, transparent 97%),
-      linear-gradient(to right, transparent 0%, #000 17%, #000 83%, transparent 100%);
+      linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
   }
 
   .project-card {
