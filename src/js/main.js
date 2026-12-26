@@ -539,4 +539,340 @@
       });
     });
   }
+  /* ---------------------------------------------------------
+     Lumo — floating scroll companion
+     --------------------------------------------------------- */
+
+  const lumo = document.querySelector("[data-lumo]");
+
+  if (lumo) {
+    const lumoNote = lumo.querySelector("[data-lumo-note]");
+    const lumoSections = [
+      { el: document.getElementById("home"), name: "Home", mood: "happy", tip: "Hey, I'm Lumo ✳ I'll show you around." },
+      { el: document.getElementById("about"), name: "About", mood: "open", tip: "Systems, not screens." },
+      { el: document.getElementById("work"), name: "Work", mood: "wow", tip: "Five projects — take a look." },
+      { el: document.getElementById("skills"), name: "Skills", mood: "wink", tip: "Six skills, one toolkit." },
+      { el: document.getElementById("resume"), name: "Resume", mood: "open", tip: "The one-page version." },
+      { el: document.getElementById("process"), name: "Process", mood: "happy", tip: "Research first, pixels second." },
+      { el: document.getElementById("collaborate"), name: "Collaborate", mood: "wow", tip: "Open to full-time and freelance." },
+      { el: document.getElementById("connect"), name: "Contact", mood: "happy", tip: "Let's talk — or click me to go back up." },
+    ].filter((section) => section.el);
+    const lumoContact = document.getElementById("connect");
+    const lumoFooter = document.querySelector(".site-footer");
+    let lumoIndex = 0;
+    let lumoTimer = 0;
+    let lumoTicking = false;
+    let lumoLeanTimer = 0;
+    let lumoLastY = window.scrollY;
+    let lumoLastScroll = 0;
+    let lumoLastClick = 0;
+
+    const lumoSay = (text, hold = 3600) => {
+      if (!lumoNote || !text) return;
+      lumoNote.textContent = text;
+      lumo.classList.add("is-talking");
+      window.clearTimeout(lumoTimer);
+      lumoTimer = window.setTimeout(() => lumo.classList.remove("is-talking"), hold);
+    };
+
+    const lumoFindIndex = () => {
+      const line = window.innerHeight * 0.45;
+      let index = 0;
+      lumoSections.forEach((section, i) => {
+        if (section.el.getBoundingClientRect().top <= line) index = i;
+      });
+      return index;
+    };
+
+    const lumoApply = (index, announce) => {
+      lumoIndex = index;
+      const section = lumoSections[index];
+      const next = lumoSections[(index + 1) % lumoSections.length];
+      lumo.dataset.mood = section.mood;
+      lumo.setAttribute(
+        "aria-label",
+        index === lumoSections.length - 1
+          ? "Lumo — back to top"
+          : `Lumo — scroll to the ${next.name} section`
+      );
+
+      if (announce) {
+        lumoSay(section.tip);
+        lumo.classList.add("is-greeting");
+        window.setTimeout(() => lumo.classList.remove("is-greeting"), 1400);
+      }
+    };
+
+    const lumoUpdate = () => {
+      const index = lumoFindIndex();
+      if (index !== lumoIndex) lumoApply(index, true);
+
+      if (lumoContact) {
+        const rect = lumoContact.getBoundingClientRect();
+        const probeY = window.innerHeight - 64;
+        lumo.classList.toggle("is-dark", rect.top <= probeY && rect.bottom >= probeY);
+      }
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const y = window.scrollY;
+        const delta = y - lumoLastY;
+        lumoLastY = y;
+        if (Math.abs(delta) > 2) lumoLastScroll = Date.now();
+
+        if (!reduceMotion.matches && Math.abs(delta) > 2) {
+          const lean = Math.max(-7, Math.min(7, delta * 0.35));
+          lumo.style.setProperty("--lean", `${lean.toFixed(1)}deg`);
+          window.clearTimeout(lumoLeanTimer);
+          lumoLeanTimer = window.setTimeout(() => lumo.style.setProperty("--lean", "0deg"), 160);
+        }
+
+        if (lumoTicking) return;
+        lumoTicking = true;
+        window.requestAnimationFrame(() => {
+          lumoUpdate();
+          lumoTicking = false;
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", lumoUpdate);
+
+    if (lumoFooter && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => lumo.classList.toggle("is-tucked", entry.isIntersecting));
+        },
+        { threshold: 0.15 }
+      ).observe(lumoFooter);
+    }
+
+    lumo.addEventListener("click", () => {
+      const from = lumoFindIndex();
+      const next = lumoSections[from + 1];
+      const behavior = reduceMotion.matches ? "auto" : "smooth";
+      if (next) next.el.scrollIntoView({ behavior, block: "start" });
+      else window.scrollTo({ top: 0, behavior });
+
+      lumo.classList.remove("is-hopping");
+      void lumo.offsetWidth;
+      lumo.classList.add("is-hopping");
+      lumo.dataset.mood = "happy";
+      lumoLastClick = Date.now();
+      lumoSay(next ? `On to ${next.name}.` : "Back to the top.", 1500);
+    });
+
+    lumo.addEventListener("animationend", (event) => {
+      if (event.animationName === "lumo-hop") lumo.classList.remove("is-hopping");
+    });
+
+    lumo.addEventListener("mouseenter", () => lumoSay(lumoSections[lumoIndex].tip, 2800));
+    lumo.addEventListener("focus", () => lumoSay(lumoSections[lumoIndex].tip, 2800));
+
+    if (window.PointerEvent) {
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          if (reduceMotion.matches || event.pointerType === "touch") return;
+          const rect = lumo.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = event.clientX - cx;
+          const dy = event.clientY - cy;
+
+          const tiltY = Math.max(-1, Math.min(1, dx / (window.innerWidth / 2)));
+          const tiltX = Math.max(-1, Math.min(1, dy / (window.innerHeight / 2)));
+          lumo.style.setProperty("--ry", `${(tiltY * 9).toFixed(2)}deg`);
+          lumo.style.setProperty("--rx", `${(-tiltX * 6).toFixed(2)}deg`);
+
+          const distance = Math.hypot(dx, dy) || 1;
+          const reach = Math.min(distance / 260, 1) * 2.4;
+          lumo.style.setProperty("--gx", `${((dx / distance) * reach).toFixed(2)}px`);
+          lumo.style.setProperty("--gy", `${((dy / distance) * reach).toFixed(2)}px`);
+        },
+        { passive: true }
+      );
+    }
+
+    /* ---- Movement tricks ---- */
+
+    const lumoTricks = {
+      flip: {
+        cls: "is-flipping",
+        seconds: 0.9,
+        mood: "wow",
+        intro: "U wanna see a backflip?",
+        after: "Ah haa, was it?",
+      },
+      double: {
+        cls: "is-flipping is-double",
+        seconds: 1.25,
+        mood: "wow",
+        intro: "U wanna see a double backflip?",
+        after: "Ah haa, was it?",
+      },
+      twirl: { cls: "is-twirling", seconds: 0.95, mood: "wow", say: "Wheee!" },
+      dance: { cls: "is-dancing", seconds: 2, mood: "happy", say: "Little happy dance." },
+      peek: { cls: "is-peeking", seconds: 2.45, mood: "wink", say: "Still here." },
+      run: { cls: "is-running", seconds: 2.6, mood: "open", say: "Made it!" },
+    };
+    let lumoTrickTimer = 0;
+    let lumoTrickIntroTimer = 0;
+    let lumoTrickEndTimer = 0;
+    let lumoTrickBusy = false;
+    let lumoHovering = false;
+
+    lumo.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") lumoHovering = true;
+    });
+    lumo.addEventListener("pointerleave", () => {
+      lumoHovering = false;
+    });
+
+    const lumoCanTrick = () =>
+      !reduceMotion.matches &&
+      !document.hidden &&
+      !document.body.classList.contains("menu-open") &&
+      lumo.classList.contains("is-ready") &&
+      !lumo.classList.contains("is-tucked") &&
+      !lumoHovering &&
+      Date.now() - lumoLastScroll > 1400 &&
+      Date.now() - lumoLastClick > 2600;
+
+    const lumoStopTrick = () => {
+      window.clearTimeout(lumoTrickIntroTimer);
+      window.clearTimeout(lumoTrickEndTimer);
+      lumoTrickBusy = false;
+      const hadTrick = lumo.classList.contains("is-trick");
+      lumo.classList.remove(
+        "is-trick",
+        "is-flipping",
+        "is-double",
+        "is-twirling",
+        "is-dancing",
+        "is-peeking",
+        "is-running"
+      );
+      lumo.style.removeProperty("--lumo-run-dur");
+      if (hadTrick) {
+        window.clearTimeout(lumoTimer);
+        lumo.classList.remove("is-talking");
+        const section = lumoSections[lumoIndex];
+        if (section) lumo.dataset.mood = section.mood;
+      }
+    };
+
+    const lumoStartTrick = (name, opts = {}) => {
+      const trick = lumoTricks[name];
+      if (!trick) return false;
+      if (!opts.force && (!lumoCanTrick() || lumoTrickBusy)) return false;
+
+      const seconds =
+        name === "run"
+          ? opts.seconds || Math.min(3.1, Math.max(1.9, window.innerWidth / 620))
+          : trick.seconds;
+
+      window.clearTimeout(lumoTrickIntroTimer);
+      window.clearTimeout(lumoTrickEndTimer);
+      lumoTrickBusy = true;
+
+      const begin = () => {
+        lumo.classList.remove("is-talking", "is-greeting");
+        lumo.classList.add("is-trick", ...trick.cls.split(" "));
+        lumo.dataset.mood = trick.mood;
+        if (name === "run") lumo.style.setProperty("--lumo-run-dur", `${seconds.toFixed(2)}s`);
+
+        lumoTrickEndTimer = window.setTimeout(() => {
+          lumoStopTrick();
+          if (typeof opts.onEnd === "function") {
+            opts.onEnd();
+            return;
+          }
+          const after = opts.say || opts.after || trick.after || trick.say;
+          if (
+            !opts.quiet &&
+            after &&
+            !reduceMotion.matches &&
+            !document.hidden &&
+            !document.body.classList.contains("menu-open") &&
+            !lumo.classList.contains("is-tucked")
+          ) {
+            lumoSay(after, 2200);
+          }
+        }, Math.round(seconds * 1000));
+      };
+
+      const intro = !opts.quiet && !opts.skipIntro && !reduceMotion.matches ? trick.intro : "";
+      if (intro) {
+        lumo.dataset.mood = trick.mood;
+        lumoSay(intro, 2400);
+        lumoTrickIntroTimer = window.setTimeout(begin, 1700);
+      } else {
+        begin();
+      }
+
+      return true;
+    };
+
+    const lumoTrickPool = ["flip", "twirl", "dance", "flip", "peek", "double", "dance", "run"];
+
+    const lumoQueueTrick = (delay = 7500 + Math.random() * 6500) => {
+      window.clearTimeout(lumoTrickTimer);
+      lumoTrickTimer = window.setTimeout(() => {
+        if (lumoCanTrick() && !lumo.classList.contains("is-trick")) {
+          const name = lumoTrickPool[Math.floor(Math.random() * lumoTrickPool.length)];
+          lumoStartTrick(name);
+        }
+        lumoQueueTrick();
+      }, delay);
+    };
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        window.clearTimeout(lumoTrickTimer);
+        lumoStopTrick();
+      } else if (lumo.classList.contains("is-ready") && !lumo.classList.contains("is-tucked")) {
+        lumoQueueTrick(5000);
+      }
+    });
+
+    if (!reduceMotion.matches && typeof reduceMotion.addEventListener === "function") {
+      reduceMotion.addEventListener("change", () => {
+        if (reduceMotion.matches) {
+          window.clearTimeout(lumoTrickTimer);
+          lumoStopTrick();
+        } else if (lumo.classList.contains("is-ready")) {
+          lumoQueueTrick(6000);
+        }
+      });
+    }
+
+    lumoUpdate();
+
+    if (reduceMotion.matches) {
+      lumo.classList.add("is-ready");
+      lumoApply(lumoFindIndex(), true);
+    } else {
+      // Entrance: sprint in from the left edge, then greet and start idling tricks.
+      window.setTimeout(() => {
+        lumo.classList.add("is-ready");
+        const ran = lumoStartTrick("run", {
+          force: true,
+          seconds: Math.min(2.8, Math.max(1.7, window.innerWidth / 640)),
+          quiet: true,
+          onEnd: () => {
+            lumoApply(lumoFindIndex(), true);
+            lumoQueueTrick(6500 + Math.random() * 3500);
+          },
+        });
+        if (!ran) {
+          lumoApply(lumoFindIndex(), true);
+          lumoQueueTrick();
+        }
+      }, 800);
+    }
+  }
+
 })();

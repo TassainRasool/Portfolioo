@@ -860,6 +860,319 @@
     </main>
   </div>
 
+  <!-- ═══════════ Lumo — floating scroll companion ═══════════ -->
+  <button class="lumo" type="button" data-lumo data-mood="happy"
+    aria-label="Lumo — scroll to the About section">
+    <span class="lumo-note" data-lumo-note aria-hidden="true">Hey, I'm Lumo ✳ I'll show you around.</span>
+    <svg class="lumo-art" viewBox="-16 0 258 290" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lumoShell" gradientUnits="userSpaceOnUse" x1="46" y1="22" x2="196" y2="264">
+          <stop offset="0" stop-color="#fffaf1" />
+          <stop offset=".38" stop-color="#f5e6d2" />
+          <stop offset=".72" stop-color="#e2c9ab" />
+          <stop offset="1" stop-color="#bd9871" />
+        </linearGradient>
+        <linearGradient id="lumoCopper" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="200" y2="270">
+          <stop offset="0" stop-color="#f6be8b" />
+          <stop offset=".4" stop-color="#d58b4e" />
+          <stop offset=".75" stop-color="#a95f2b" />
+          <stop offset="1" stop-color="#7e4219" />
+        </linearGradient>
+        <linearGradient id="lumoDark" gradientUnits="userSpaceOnUse" x1="70" y1="140" x2="196" y2="236">
+          <stop offset="0" stop-color="#4d423c" />
+          <stop offset=".45" stop-color="#2a221f" />
+          <stop offset="1" stop-color="#120e0d" />
+        </linearGradient>
+        <linearGradient id="lumoRim" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="190" y2="260">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".75" />
+          <stop offset=".55" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="1" stop-color="#7c5130" stop-opacity=".55" />
+        </linearGradient>
+        <linearGradient id="lumoVisor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#37261f" />
+          <stop offset=".5" stop-color="#160f0d" />
+          <stop offset="1" stop-color="#080505" />
+        </linearGradient>
+        <radialGradient id="lumoAmber" cx="35%" cy="30%" r="78%">
+          <stop offset="0" stop-color="#fff6dc" />
+          <stop offset=".45" stop-color="#ffcd7d" />
+          <stop offset="1" stop-color="#f09a3e" />
+        </radialGradient>
+        <linearGradient id="lumoAmberFlat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe9b8" />
+          <stop offset="1" stop-color="#ffb454" />
+        </linearGradient>
+        <radialGradient id="lumoShadow">
+          <stop offset="0" stop-color="#1a0a06" stop-opacity=".5" />
+          <stop offset=".6" stop-color="#1a0a06" stop-opacity=".22" />
+          <stop offset="1" stop-color="#1a0a06" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="lumoGroundGlow">
+          <stop offset="0" stop-color="#ffc46b" stop-opacity=".5" />
+          <stop offset="1" stop-color="#ffc46b" stop-opacity="0" />
+        </radialGradient>
+        <filter id="lumoGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="lumoBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+        <clipPath id="lumoTorsoClip">
+          <path d="M120 148 C98 148 82 160 80 178 C78 197 95 210 120 210 C145 210 162 197 160 178 C158 160 142 148 120 148 Z" />
+        </clipPath>
+        <g id="lumoLegL">
+          <path d="M80 194 C77 208 79 224 83 238 L105 238 C107 224 108 206 104 194 Z" fill="url(#lumoDark)" />
+          <path d="M82 200 C80 211 81 222 84 234" stroke="#77675e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55" />
+          <path d="M59 245 C63 239 74 237 86 239 C102 240 112 246 114 255 C115 264 106 271 92 271 L74 271 C61 271 54 260 59 245 Z" fill="url(#lumoCopper)" />
+          <path d="M74 232 C85 224 104 228 110 242 C115 253 110 262 98 263 L71 263 C58 263 53 251 60 241 C63 237 68 235 74 232 Z" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.2" />
+          <path d="M69 242 C75 235 86 232 95 233" stroke="#fff" stroke-width="2.8" opacity=".55" fill="none" stroke-linecap="round" filter="url(#lumoBlur)" />
+          <path d="M64 252 C72 246 88 246 98 250" stroke="url(#lumoCopper)" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".9" />
+        </g>
+        <g id="lumoEarL">
+          <rect x="14" y="60" width="34" height="58" rx="17" fill="url(#lumoDark)" />
+          <rect x="26" y="61" width="10" height="56" rx="5" fill="url(#lumoCopper)" />
+          <ellipse cx="21" cy="74" rx="3.4" ry="8" fill="#fff" opacity=".14" />
+        </g>
+        <clipPath id="lumoSideTorsoClip">
+          <path d="M113 150 C88 150 68 166 66 188 C64 210 84 227 110 227 C136 227 156 212 158 190 C160 168 142 150 113 150 Z" />
+        </clipPath>
+        <g id="lumoBootSide">
+          <path d="M-14 7 C8 19 54 22 79 11 L87 18 C64 36 10 35 -17 21 Z" fill="url(#lumoCopper)" />
+          <path d="M-15 20 C8 33 60 35 86 18" stroke="#7e4219" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round" />
+          <path d="M-4 0 C-2 -15 16 -23 38 -19 C56 -16 68 -5 74 5 C78 12 72 15 64 14 L6 14 C-4 14 -8 8 -4 0 Z" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.3" />
+          <path d="M0 -4 C12 -15 32 -17 46 -11" stroke="#fff" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round" filter="url(#lumoBlur)" />
+          <path d="M10 4 C25 -1 43 2 56 9" stroke="url(#lumoCopper)" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".9" />
+          <rect x="-3" y="-15" width="11" height="30" rx="5.5" fill="url(#lumoCopper)" transform="rotate(26 2.5 0)" />
+        </g>
+      </defs>
+
+      <ellipse class="lumo-hoverglow" cx="120" cy="280" rx="50" ry="7" fill="url(#lumoGroundGlow)" />
+      <ellipse class="lumo-shadow" cx="120" cy="278" rx="58" ry="8.5" fill="url(#lumoShadow)" />
+
+      <g class="lumo-lean">
+        <g class="lumo-bob">
+          <g class="lumo-front">
+          <!-- antenna -->
+          <g class="lumo-antenna">
+            <path d="M175 46 L198 20" stroke="#2c221e" stroke-width="6" stroke-linecap="round" />
+            <path d="M176 44 L197 21" stroke="#6e5d53" stroke-width="1.6" stroke-linecap="round" opacity=".7" />
+            <circle class="lumo-orb" cx="202" cy="15" r="10.5" fill="url(#lumoAmber)" filter="url(#lumoGlow)" />
+            <ellipse cx="198.4" cy="11.4" rx="3.4" ry="2.4" fill="#fffdf6" opacity=".9" transform="rotate(-28 198.4 11.4)" />
+          </g>
+
+          <!-- resting arm (viewer's right) -->
+          <g class="lumo-arm-rest">
+            <rect x="158" y="152" width="23" height="32" rx="11.5" fill="url(#lumoDark)" transform="rotate(-30 169.5 168)" />
+            <rect x="166" y="172" width="23" height="34" rx="11.5" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.1" transform="rotate(-24 177.5 189)" />
+            <rect x="168" y="194" width="27" height="8" rx="4" fill="url(#lumoCopper)" transform="rotate(-24 181.5 198)" />
+            <ellipse cx="188" cy="211" rx="12" ry="11.5" fill="url(#lumoDark)" transform="rotate(-18 188 211)" />
+            <ellipse cx="176" cy="206" rx="5.6" ry="4.8" fill="url(#lumoDark)" transform="rotate(-32 176 206)" />
+            <ellipse cx="185" cy="207" rx="5" ry="3.2" fill="#fff" opacity=".12" transform="rotate(-20 185 207)" />
+          </g>
+
+          <!-- legs and boots -->
+          <g class="lumo-leg lumo-leg-l">
+            <use href="#lumoLegL" />
+          </g>
+          <g class="lumo-leg lumo-leg-r">
+            <use href="#lumoLegL" transform="matrix(-1 0 0 1 240 0)" />
+          </g>
+
+          <!-- waist -->
+          <path d="M84 190 C90 206 104 212 120 212 C136 212 150 206 156 190 Z" fill="url(#lumoDark)" />
+
+          <!-- torso -->
+          <g class="lumo-torso">
+            <path d="M120 148 C98 148 82 160 80 178 C78 197 95 210 120 210 C145 210 162 197 160 178 C158 160 142 148 120 148 Z" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.3" />
+            <g clip-path="url(#lumoTorsoClip)">
+              <ellipse cx="120" cy="152" rx="28" ry="8" fill="#6e4428" opacity=".4" filter="url(#lumoBlur)" />
+              <ellipse cx="120" cy="208" rx="36" ry="10" fill="#8a5a36" opacity=".32" filter="url(#lumoBlur)" />
+              <path d="M78 182 C82 196 92 205 106 208 C94 202 88 194 88 180 Z" fill="#231c19" opacity=".85" />
+              <path d="M162 182 C158 196 148 205 134 208 C146 202 152 194 152 180 Z" fill="#231c19" opacity=".85" />
+              <path d="M87 186 C89 196 96 203 105 206" stroke="url(#lumoCopper)" stroke-width="3.2" fill="none" stroke-linecap="round" />
+              <path d="M153 186 C151 196 144 203 135 206" stroke="url(#lumoCopper)" stroke-width="3.2" fill="none" stroke-linecap="round" />
+            </g>
+            <path d="M105 164 Q120 160 135 164 Q139 166 136 170.5 L124.5 186 Q120 192 115.5 186 L104 170.5 Q101 166 105 164 Z" fill="#2a1a10" stroke="url(#lumoCopper)" stroke-width="3" stroke-linejoin="round" />
+            <path class="lumo-core" d="M109 167.5 Q120 165 131 167.5 Q133.5 169 131.6 172 L123.2 183.2 Q120 187.2 116.8 183.2 L108.4 172 Q106.5 169 109 167.5 Z" fill="url(#lumoAmberFlat)" filter="url(#lumoGlow)" />
+          </g>
+
+          <!-- ears behind head -->
+          <use href="#lumoEarL" />
+          <use href="#lumoEarL" transform="matrix(-1 0 0 1 240 0)" />
+
+          <!-- head -->
+          <g class="lumo-head">
+            <rect x="38" y="26" width="164" height="122" rx="54" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.4" />
+            <path d="M58 62 C68 41 96 33 120 33 C144 33 172 41 182 62 C168 47 148 41 120 41 C92 41 72 47 58 62 Z" fill="#fff" opacity=".38" filter="url(#lumoBlur)" />
+            <path d="M84 45 C86 26 104 18 120 18 C136 18 154 26 156 45 C146 37 133 35 120 35 C107 35 94 37 84 45 Z" fill="url(#lumoCopper)" stroke="#8a4a20" stroke-width="1.2" />
+            <rect x="55" y="49" width="130" height="78" rx="38" fill="#1b1412" />
+            <rect x="58" y="52" width="124" height="72" rx="34" fill="url(#lumoVisor)" />
+            <path d="M69 76 C75 61 92 55 108 56 L130 56 C108 62 92 72 82 90 C74 90 66 85 69 76 Z" fill="#fff" opacity=".11" />
+            <path d="M64 130 C88 139 152 139 176 130" stroke="#b58c65" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round" />
+
+            <g class="lumo-eyes">
+              <g class="lumo-blink" filter="url(#lumoGlow)">
+                <g class="lumo-face lumo-happy">
+                  <path d="M81 91 Q90 77 99 91" fill="none" stroke="#ffd28a" stroke-width="7.2" stroke-linecap="round" />
+                  <path d="M141 91 Q150 77 159 91" fill="none" stroke="#ffd28a" stroke-width="7.2" stroke-linecap="round" />
+                </g>
+                <g class="lumo-face lumo-open">
+                  <ellipse cx="90" cy="85.5" rx="7" ry="8.8" fill="#ffd28a" />
+                  <ellipse cx="150" cy="85.5" rx="7" ry="8.8" fill="#ffd28a" />
+                  <circle cx="87.5" cy="82.2" r="2.4" fill="#fff7e2" opacity=".85" />
+                  <circle cx="147.5" cy="82.2" r="2.4" fill="#fff7e2" opacity=".85" />
+                </g>
+                <g class="lumo-face lumo-wow">
+                  <circle cx="89" cy="85" r="9.6" fill="#ffd28a" />
+                  <circle cx="151" cy="85" r="9.6" fill="#ffd28a" />
+                  <circle cx="85.5" cy="81.5" r="3.1" fill="#fff7e2" opacity=".85" />
+                  <circle cx="147.5" cy="81.5" r="3.1" fill="#fff7e2" opacity=".85" />
+                </g>
+                <g class="lumo-face lumo-wink">
+                  <path d="M81 91 Q90 77 99 91" fill="none" stroke="#ffd28a" stroke-width="7.2" stroke-linecap="round" />
+                  <ellipse cx="150" cy="85.5" rx="7" ry="8.8" fill="#ffd28a" />
+                  <circle cx="147.5" cy="82.2" r="2.4" fill="#fff7e2" opacity=".85" />
+                </g>
+              </g>
+            </g>
+
+            <g class="lumo-mouths" filter="url(#lumoGlow)">
+              <path class="lumo-face lumo-happy lumo-wink" d="M111 96 C117 92 128 93 131 99 C129 107 121 112 114 109 C110 105 109 100 111 96 Z" fill="#ffc978" />
+              <path class="lumo-face lumo-open" d="M112 100 Q120 96.5 128 100 Q127 109 120 109.5 Q113 109 112 100 Z" fill="#ffd28a" />
+              <ellipse class="lumo-face lumo-wow" cx="120" cy="105" rx="4.8" ry="6" fill="#ffd28a" />
+            </g>
+          </g>
+
+          <!-- waving arm (viewer's left) -->
+          <g class="lumo-arm-wave">
+            <circle cx="78" cy="162" r="16.5" fill="url(#lumoDark)" />
+            <path d="M65 155 C71 147 85 146 93 153" stroke="url(#lumoCopper)" stroke-width="5" fill="none" stroke-linecap="round" />
+            <rect x="41" y="106" width="24" height="54" rx="12" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.2" transform="rotate(-50 53 133)" />
+            <rect x="26.5" y="119" width="30" height="9" rx="4.5" fill="url(#lumoCopper)" transform="rotate(-50 41.5 123.5)" />
+            <g class="lumo-hand">
+              <rect x="2" y="96" width="9.5" height="24" rx="4.75" fill="url(#lumoDark)" transform="rotate(-38 6.75 108)" />
+              <rect x="12" y="91" width="9.5" height="26" rx="4.75" fill="url(#lumoDark)" transform="rotate(-16 16.75 104)" />
+              <rect x="23" y="92" width="9.5" height="24" rx="4.75" fill="url(#lumoDark)" transform="rotate(4 27.75 104)" />
+              <rect x="35" y="114" width="9.5" height="20" rx="4.75" fill="url(#lumoDark)" transform="rotate(58 39.75 124)" />
+              <ellipse cx="25" cy="124" rx="16" ry="14" fill="url(#lumoDark)" transform="rotate(-32 25 124)" />
+              <ellipse cx="21" cy="119" rx="6.5" ry="3.8" fill="#fff" opacity=".16" transform="rotate(-32 21 119)" />
+            </g>
+          </g>
+          </g>
+
+          <!-- side profile while running -->
+          <g class="lumo-side">
+            <path d="M96 42 L64 21" stroke="#2c221e" stroke-width="6" stroke-linecap="round" />
+            <path d="M94 40 L66 22" stroke="#6e5d53" stroke-width="1.6" stroke-linecap="round" opacity=".7" />
+            <circle class="lumo-orb" cx="55" cy="16" r="10.5" fill="url(#lumoAmber)" filter="url(#lumoGlow)" />
+            <ellipse cx="51.4" cy="12.4" rx="3.4" ry="2.4" fill="#fffdf6" opacity=".9" transform="rotate(-28 51.4 12.4)" />
+
+            <!-- back leg -->
+            <g class="lumo-side-leg-b">
+              <path d="M106 223 L82 235" stroke="url(#lumoDark)" stroke-width="20" stroke-linecap="round" />
+              <path d="M102 219 L84 228" stroke="#77675e" stroke-width="2.2" stroke-linecap="round" opacity=".5" />
+              <circle cx="81" cy="236" r="9.5" fill="url(#lumoDark)" />
+              <path d="M81 238 L80 247" stroke="url(#lumoDark)" stroke-width="16" stroke-linecap="round" />
+              <use href="#lumoBootSide" transform="translate(88 249) scale(-0.88 0.88) rotate(8)" />
+            </g>
+
+            <!-- front leg -->
+            <g class="lumo-side-leg-f">
+              <path d="M122 223 L140 235" stroke="url(#lumoDark)" stroke-width="20" stroke-linecap="round" />
+              <path d="M119 219 L134 228" stroke="#77675e" stroke-width="2.2" stroke-linecap="round" opacity=".5" />
+              <circle cx="141" cy="236" r="9.5" fill="url(#lumoDark)" />
+              <path d="M142 238 L147 250" stroke="url(#lumoDark)" stroke-width="16" stroke-linecap="round" />
+              <use href="#lumoBootSide" transform="translate(148 246) rotate(6) scale(0.88)" />
+            </g>
+
+            <!-- belly -->
+            <ellipse cx="110" cy="223" rx="34" ry="11" fill="url(#lumoDark)" />
+
+            <!-- torso -->
+            <g class="lumo-side-torso">
+              <path d="M113 150 C88 150 68 166 66 188 C64 210 84 227 110 227 C136 227 156 212 158 190 C160 168 142 150 113 150 Z" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.3" />
+              <g clip-path="url(#lumoSideTorsoClip)">
+                <ellipse cx="110" cy="153" rx="28" ry="8" fill="#6e4428" opacity=".4" filter="url(#lumoBlur)" />
+                <path d="M64 190 C66 212 86 227 110 228 L96 230 C76 222 64 206 66 184 Z" fill="#231c19" opacity=".8" />
+                <path d="M74 170 C68 184 70 202 82 215" stroke="url(#lumoCopper)" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85" />
+                <path d="M156 186 C156 200 148 212 136 219" stroke="url(#lumoCopper)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6" />
+              </g>
+              <path d="M124 176 Q137 172 150 176 Q153.5 178 151.5 182 L142.5 198 Q137.5 204 132.5 198 L123.5 182 Q121.5 178 124 176 Z" fill="#2a1a10" stroke="url(#lumoCopper)" stroke-width="2.8" stroke-linejoin="round" />
+              <path class="lumo-core" d="M127.5 179 Q137.5 176.5 147.5 179 Q149.6 180.2 148.2 183 L140.9 195.6 Q137.5 200 134.1 195.6 L126.8 183 Q125.4 180.2 127.5 179 Z" fill="url(#lumoAmberFlat)" filter="url(#lumoGlow)" />
+            </g>
+
+            <!-- back arm -->
+            <g class="lumo-side-arm-b">
+              <path d="M74 172 L58 188" stroke="url(#lumoRim)" stroke-width="21.5" stroke-linecap="round" />
+              <path d="M74 172 L58 188" stroke="url(#lumoShell)" stroke-width="19" stroke-linecap="round" />
+              <circle cx="56" cy="190" r="9" fill="url(#lumoDark)" />
+              <path d="M55 192 L44 204" stroke="url(#lumoRim)" stroke-width="19.5" stroke-linecap="round" />
+              <path d="M55 192 L44 204" stroke="url(#lumoShell)" stroke-width="17" stroke-linecap="round" />
+              <rect x="36" y="197" width="24" height="8.5" rx="4.25" fill="url(#lumoCopper)" transform="rotate(-48 48 201)" />
+              <ellipse cx="37" cy="213" rx="12" ry="11" fill="url(#lumoDark)" transform="rotate(-24 37 213)" />
+              <ellipse cx="49" cy="207" rx="5.4" ry="4.6" fill="url(#lumoDark)" transform="rotate(-28 49 207)" />
+              <ellipse cx="34" cy="209" rx="5" ry="3.2" fill="#fff" opacity=".14" transform="rotate(-24 34 209)" />
+              <circle cx="74" cy="168" r="14.5" fill="url(#lumoDark)" />
+              <path d="M63 162 C69 155 81 154 87 161" stroke="url(#lumoCopper)" stroke-width="4.5" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- neck -->
+            <rect x="101" y="138" width="30" height="20" rx="9" fill="url(#lumoDark)" />
+
+            <!-- head -->
+            <g class="lumo-side-head">
+              <rect x="52" y="28" width="144" height="116" rx="55" fill="url(#lumoShell)" stroke="url(#lumoRim)" stroke-width="1.4" />
+              <path d="M68 60 C78 42 100 35 122 35 C142 35 164 41 176 58 C160 45 140 41 120 41 C98 41 82 48 68 60 Z" fill="#fff" opacity=".4" filter="url(#lumoBlur)" />
+              <path d="M92 37 C100 22 124 17 145 24 C155 27 163 33 169 42 C154 34 136 30 118 32 C107 33 99 35 92 37 Z" fill="url(#lumoCopper)" stroke="#8a4a20" stroke-width="1.2" />
+              <rect x="90" y="45" width="102" height="82" rx="39" fill="#1b1412" />
+              <rect x="93" y="48" width="96" height="76" rx="35" fill="url(#lumoVisor)" />
+              <path d="M104 76 C110 61 127 53 145 55 L160 55 C140 61 122 72 114 90 C106 91 101 85 104 76 Z" fill="#fff" opacity=".11" />
+              <path d="M100 126 C120 132 162 132 184 122" stroke="#b58c65" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round" />
+              <g filter="url(#lumoGlow)">
+                <g class="lumo-face lumo-happy lumo-open lumo-wink">
+                  <path d="M117 86 Q132 62 149 82" fill="none" stroke="#ffd28a" stroke-width="7.4" stroke-linecap="round" />
+                </g>
+                <g class="lumo-face lumo-wow">
+                  <circle cx="134" cy="76" r="9.6" fill="#ffd28a" />
+                  <circle cx="130.5" cy="72.5" r="3.1" fill="#fff7e2" opacity=".85" />
+                </g>
+              </g>
+              <g filter="url(#lumoGlow)">
+                <path class="lumo-face lumo-happy lumo-open lumo-wink" d="M152 99 Q159 108 167 100" fill="none" stroke="#ffd28a" stroke-width="6.4" stroke-linecap="round" />
+                <ellipse class="lumo-face lumo-wow" cx="159" cy="104" rx="4.6" ry="5.8" fill="#ffd28a" />
+              </g>
+              <circle cx="64" cy="90" r="25.5" fill="#1b1412" />
+              <circle cx="64" cy="90" r="21.5" fill="none" stroke="url(#lumoCopper)" stroke-width="4.4" />
+              <circle cx="64" cy="90" r="13" fill="url(#lumoDark)" />
+              <ellipse cx="58" cy="82" rx="5" ry="3" fill="#fff" opacity=".14" transform="rotate(-30 58 82)" />
+            </g>
+
+            <!-- pointing arm -->
+            <g class="lumo-side-arm-f">
+              <path d="M156 169 L180 176" stroke="url(#lumoRim)" stroke-width="20" stroke-linecap="round" />
+              <path d="M156 169 L180 176" stroke="url(#lumoShell)" stroke-width="17.5" stroke-linecap="round" />
+              <circle cx="183" cy="177" r="8.5" fill="url(#lumoDark)" />
+              <rect x="178" y="166" width="8.5" height="22" rx="4.25" fill="url(#lumoCopper)" transform="rotate(18 182.25 177)" />
+              <path d="M185 176 L207 170" stroke="url(#lumoRim)" stroke-width="19.5" stroke-linecap="round" />
+              <path d="M185 176 L207 170" stroke="url(#lumoShell)" stroke-width="17" stroke-linecap="round" />
+              <rect x="204" y="158" width="8.5" height="22" rx="4.25" fill="url(#lumoCopper)" transform="rotate(-14 208.25 169)" />
+              <ellipse cx="217" cy="165" rx="11.5" ry="10.5" fill="url(#lumoDark)" transform="rotate(-16 217 165)" />
+              <rect x="221" y="157" width="18" height="8.4" rx="4.2" fill="url(#lumoDark)" transform="rotate(-14 230 161.2)" />
+              <ellipse cx="213" cy="157" rx="5.6" ry="4.6" fill="url(#lumoDark)" transform="rotate(-28 213 157)" />
+              <ellipse cx="213" cy="161" rx="5.4" ry="3.4" fill="#fff" opacity=".14" transform="rotate(-18 213 161)" />
+              <circle cx="152" cy="167" r="14.5" fill="url(#lumoDark)" />
+              <path d="M141 160 C147 153 160 152 167 159" stroke="url(#lumoCopper)" stroke-width="4.5" fill="none" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+
   <!-- ═══════════ Full-screen menu ═══════════ -->
   <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true" inert>
     <div class="menu__head">
@@ -894,7 +1207,7 @@
     </div>
   </div>
 
-  <script src="src/js/main.js?v=9"></script>
+  <script src="src/js/main.js?v=13"></script>
 </body>
 
 </html>

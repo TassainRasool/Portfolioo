@@ -3011,6 +3011,669 @@ ul {
 }
 
 /* =========================================================
+   Lumo — floating scroll companion
+   ========================================================= */
+
+.lumo {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 30px);
+  bottom: clamp(12px, 2.2vw, 24px);
+  z-index: 80;
+  width: 100px;
+  height: 112px;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px) scale(0.86);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lumo.is-ready {
+  opacity: 1;
+  transform: none;
+}
+
+.lumo.is-tucked,
+body.menu-open .lumo {
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+  pointer-events: none;
+}
+
+.lumo:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.lumo.is-dark:focus-visible {
+  outline-color: var(--cream);
+}
+
+.lumo-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 78%;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.4s var(--ease), filter 0.4s ease;
+  filter: drop-shadow(0 10px 14px rgba(19, 3, 5, 0.28));
+  will-change: transform;
+}
+
+.lumo.is-dark .lumo-art {
+  filter: drop-shadow(0 0 14px rgba(255, 196, 107, 0.26)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+}
+
+.lumo.is-ready:hover .lumo-art {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.04);
+}
+
+.lumo.is-ready:active .lumo-art {
+  transform: perspective(700px) translateY(-1px) scale(0.96);
+}
+
+.lumo.is-hopping .lumo-art {
+  animation: lumo-hop 0.62s var(--ease);
+}
+
+@keyframes lumo-hop {
+  0% {
+    transform: perspective(700px) translateY(0) scale(1);
+  }
+
+  38% {
+    transform: perspective(700px) translateY(-16px) scale(1.05, 0.97);
+  }
+
+  68% {
+    transform: perspective(700px) translateY(3px) scale(0.97, 1.03);
+  }
+
+  100% {
+    transform: perspective(700px) translateY(0) scale(1);
+  }
+}
+
+.lumo-lean {
+  transform-box: view-box;
+  transform-origin: 52.7% 94%;
+  transform: rotate(var(--lean, 0deg));
+  transition: transform 0.25s var(--ease);
+}
+
+.lumo-bob {
+  transform-box: view-box;
+  transform-origin: 52.7% 58.6%;
+  animation: lumo-bob 4.6s ease-in-out infinite;
+}
+
+@keyframes lumo-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.4deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(1.6deg);
+  }
+}
+
+.lumo-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lumo-float-shadow 4.6s ease-in-out infinite;
+}
+
+@keyframes lumo-float-shadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: scale(0.84);
+    opacity: 0.6;
+  }
+}
+
+.lumo-hoverglow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lumo-hover-glow 2.3s ease-in-out infinite;
+}
+
+@keyframes lumo-hover-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.lumo-hand {
+  transform-box: fill-box;
+  transform-origin: 70% 58%;
+  animation: lumo-wave 6.4s ease-in-out infinite;
+}
+
+@keyframes lumo-wave {
+  0%,
+  66%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  72% {
+    transform: rotate(13deg);
+  }
+
+  78% {
+    transform: rotate(-10deg);
+  }
+
+  84% {
+    transform: rotate(12deg);
+  }
+
+  90% {
+    transform: rotate(-6deg);
+  }
+
+  95% {
+    transform: rotate(3deg);
+  }
+}
+
+.lumo.is-greeting .lumo-hand {
+  animation-duration: 1.15s;
+}
+
+.lumo-orb,
+.lumo-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lumo-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes lumo-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.lumo-face {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.lumo[data-mood="happy"] .lumo-face.lumo-happy,
+.lumo[data-mood="open"] .lumo-face.lumo-open,
+.lumo[data-mood="wow"] .lumo-face.lumo-wow,
+.lumo[data-mood="wink"] .lumo-face.lumo-wink {
+  opacity: 1;
+}
+
+.lumo-eyes {
+  transform: translate(var(--gx, 0px), var(--gy, 0px));
+  transition: transform 0.25s ease-out;
+}
+
+.lumo-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: lumo-blink 5.6s var(--sweep) infinite;
+}
+
+@keyframes lumo-blink {
+  0%,
+  91%,
+  97%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+
+.lumo-note {
+  position: absolute;
+  right: calc(100% - 2px);
+  bottom: 48px;
+  width: max-content;
+  max-width: min(230px, 56vw);
+  padding: 8px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px 10px 2px 10px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 rgba(19, 3, 5, 0.35);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  transform: translateY(5px) scale(0.97);
+  transform-origin: right bottom;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lumo.is-talking .lumo-note {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Tricks: backflips, sprint, twirl, dance, peek ---- */
+
+.lumo.is-trick {
+  pointer-events: none;
+}
+
+.lumo.is-trick .lumo-note {
+  opacity: 0;
+}
+
+.lumo.is-trick .lumo-bob,
+.lumo.is-trick .lumo-hand {
+  animation-play-state: paused;
+}
+
+/* backflip / double backflip */
+
+.lumo.is-flipping .lumo-art {
+  transform-origin: 50% 54%;
+  animation: lumo-backflip 0.9s cubic-bezier(0.33, 0.08, 0.28, 1) both;
+}
+
+.lumo.is-flipping.is-double .lumo-art {
+  animation-name: lumo-backflip-double;
+  animation-duration: 1.25s;
+}
+
+.lumo.is-flipping .lumo-shadow {
+  animation: lumo-shadow-flip 0.9s ease-in-out both;
+}
+
+.lumo.is-flipping.is-double .lumo-shadow {
+  animation-duration: 1.25s;
+}
+
+@keyframes lumo-backflip {
+  0% {
+    transform: perspective(700px) translateY(0) rotate(0deg);
+  }
+
+  22% {
+    transform: perspective(700px) translateY(-20px) rotate(-58deg);
+  }
+
+  50% {
+    transform: perspective(700px) translateY(-36px) rotate(-180deg);
+  }
+
+  78% {
+    transform: perspective(700px) translateY(-18px) rotate(-300deg);
+  }
+
+  100% {
+    transform: perspective(700px) translateY(0) rotate(-360deg);
+  }
+}
+
+@keyframes lumo-backflip-double {
+  0% {
+    transform: perspective(700px) translateY(0) rotate(0deg);
+  }
+
+  15% {
+    transform: perspective(700px) translateY(-22px) rotate(-86deg);
+  }
+
+  40% {
+    transform: perspective(700px) translateY(-44px) rotate(-262deg);
+  }
+
+  65% {
+    transform: perspective(700px) translateY(-38px) rotate(-450deg);
+  }
+
+  85% {
+    transform: perspective(700px) translateY(-15px) rotate(-628deg);
+  }
+
+  100% {
+    transform: perspective(700px) translateY(0) rotate(-720deg);
+  }
+}
+
+@keyframes lumo-shadow-flip {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+
+  55% {
+    transform: scale(0.46);
+    opacity: 0.35;
+  }
+}
+
+/* side-profile sprint from the left edge of the screen to the corner */
+
+.lumo-side {
+  display: none;
+}
+
+.lumo.is-running .lumo-front {
+  display: none;
+}
+
+.lumo.is-running .lumo-side {
+  display: block;
+}
+
+.lumo.is-running {
+  animation: lumo-run-across var(--lumo-run-dur, 2.6s) cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.lumo.is-running .lumo-art {
+  transform: perspective(700px) rotate(7deg);
+  transition: transform 0.2s ease;
+}
+
+.lumo.is-running .lumo-bob {
+  animation: lumo-run-bob 0.3s linear infinite;
+}
+
+.lumo.is-running .lumo-side-leg-f {
+  transform-box: fill-box;
+  transform-origin: 10% 15%;
+  animation: lumo-side-stride 0.3s linear infinite;
+}
+
+.lumo.is-running .lumo-side-leg-b {
+  transform-box: fill-box;
+  transform-origin: 94% 15%;
+  animation: lumo-side-stride 0.3s linear infinite reverse;
+}
+
+.lumo.is-running .lumo-side-arm-f {
+  transform-box: fill-box;
+  transform-origin: 15% 52%;
+  animation: lumo-side-arm-front 0.3s linear infinite;
+}
+
+.lumo.is-running .lumo-side-arm-b {
+  transform-box: fill-box;
+  transform-origin: 76% 22%;
+  animation: lumo-side-arm-back 0.3s linear infinite;
+}
+
+.lumo.is-running .lumo-orb,
+.lumo.is-running .lumo-core {
+  animation-duration: 0.6s;
+}
+
+@keyframes lumo-run-across {
+  0% {
+    translate: calc(-100vw - 160px) 0;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes lumo-run-bob {
+  0%,
+  100% {
+    transform: translateY(-6px) rotate(-2.5deg);
+  }
+
+  50% {
+    transform: translateY(1px) rotate(2.5deg);
+  }
+}
+
+@keyframes lumo-side-stride {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes lumo-side-arm-front {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes lumo-side-arm-back {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+/* twirl */
+
+.lumo.is-twirling .lumo-art {
+  transform-origin: 50% 54%;
+  animation: lumo-twirl 0.95s cubic-bezier(0.3, 0.05, 0.2, 1) both;
+}
+
+.lumo.is-twirling .lumo-hand {
+  animation-duration: 1.15s;
+  animation-play-state: running;
+}
+
+.lumo.is-twirling .lumo-shadow {
+  animation: lumo-shadow-flip 0.95s ease-in-out both;
+}
+
+@keyframes lumo-twirl {
+  0% {
+    transform: perspective(700px) translateY(0) rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: perspective(700px) translateY(-6px) rotate(120deg) scale(0.95);
+  }
+
+  60% {
+    transform: perspective(700px) translateY(-11px) rotate(300deg) scale(1.03);
+  }
+
+  100% {
+    transform: perspective(700px) translateY(0) rotate(360deg) scale(1);
+  }
+}
+
+/* dance */
+
+.lumo.is-dancing .lumo-bob {
+  animation: lumo-dance 0.5s ease-in-out 4 both;
+}
+
+.lumo.is-dancing .lumo-hand {
+  animation: lumo-dance-hand 0.5s ease-in-out 4 both;
+}
+
+.lumo.is-dancing .lumo-arm-rest {
+  transform-box: view-box;
+  transform-origin: 70% 55%;
+  animation: lumo-dance-arm 0.5s ease-in-out 4 both;
+}
+
+.lumo.is-dancing .lumo-leg-l {
+  transform-box: view-box;
+  transform-origin: 42.3% 67.5%;
+  animation: lumo-dance-leg 0.5s ease-in-out 4 both;
+}
+
+.lumo.is-dancing .lumo-leg-r {
+  transform-box: view-box;
+  transform-origin: 63.2% 67.5%;
+  animation: lumo-dance-leg 0.5s ease-in-out 4 both reverse;
+}
+
+@keyframes lumo-dance {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: translateY(-9px) rotate(-9deg) scale(1.02, 0.98);
+  }
+
+  75% {
+    transform: translateY(-9px) rotate(9deg) scale(1.02, 0.98);
+  }
+}
+
+@keyframes lumo-dance-hand {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(26deg);
+  }
+
+  75% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes lumo-dance-arm {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-22deg);
+  }
+
+  75% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes lumo-dance-leg {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(8deg);
+  }
+
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+
+/* peek from the right edge */
+
+.lumo.is-peeking {
+  animation: lumo-peek 2.4s var(--ease) both;
+}
+
+@keyframes lumo-peek {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  16%,
+  32% {
+    translate: 92px 0;
+  }
+
+  24% {
+    translate: 60px 0;
+  }
+
+  48% {
+    translate: 92px 0;
+  }
+
+  56% {
+    translate: 60px 0;
+  }
+
+  64%,
+  84% {
+    translate: 92px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .lumo {
+    width: 76px;
+    height: 85px;
+    right: 12px;
+    bottom: 10px;
+  }
+
+  .lumo-note {
+    right: calc(100% + 2px);
+    bottom: 34px;
+    max-width: min(180px, 54vw);
+    padding: 7px 9px;
+    font-size: 10.5px;
+  }
+}
+
+/* =========================================================
    Motion preferences
    ========================================================= */
 
