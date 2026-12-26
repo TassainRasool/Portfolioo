@@ -540,7 +540,7 @@
     });
   }
   /* ---------------------------------------------------------
-     Lumo — floating scroll companion
+     TRM — floating scroll companion
      --------------------------------------------------------- */
 
   const lumo = document.querySelector("[data-lumo]");
@@ -548,7 +548,7 @@
   if (lumo) {
     const lumoNote = lumo.querySelector("[data-lumo-note]");
     const lumoSections = [
-      { el: document.getElementById("home"), name: "Home", mood: "happy", tip: "Hey, I'm Lumo ✳ I'll show you around." },
+      { el: document.getElementById("home"), name: "Home", mood: "happy", tip: "Hey, I'm TRM ✳ I'll show you around." },
       { el: document.getElementById("about"), name: "About", mood: "open", tip: "Systems, not screens." },
       { el: document.getElementById("work"), name: "Work", mood: "wow", tip: "Five projects — take a look." },
       { el: document.getElementById("skills"), name: "Skills", mood: "wink", tip: "Six skills, one toolkit." },
@@ -592,8 +592,8 @@
       lumo.setAttribute(
         "aria-label",
         index === lumoSections.length - 1
-          ? "Lumo — back to top"
-          : `Lumo — scroll to the ${next.name} section`
+          ? "TRM — back to top"
+          : `TRM — scroll to the ${next.name} section`
       );
 
       if (announce) {
