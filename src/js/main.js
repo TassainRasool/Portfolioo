@@ -550,7 +550,7 @@
     const lumoSections = [
       { el: document.getElementById("home"), name: "Home", mood: "happy", tip: "Hey, I'm TRM ✳ I'll show you around." },
       { el: document.getElementById("about"), name: "About", mood: "open", tip: "Systems, not screens." },
-      { el: document.getElementById("work"), name: "Work", mood: "wow", tip: "Five projects — take a look." },
+      { el: document.getElementById("work"), name: "Work", mood: "wow", tip: "Six projects — take a look." },
       { el: document.getElementById("skills"), name: "Skills", mood: "wink", tip: "Six skills, one toolkit." },
       { el: document.getElementById("resume"), name: "Resume", mood: "open", tip: "The one-page version." },
       { el: document.getElementById("process"), name: "Process", mood: "happy", tip: "Research first, pixels second." },

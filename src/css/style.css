@@ -2444,6 +2444,11 @@ ul {
     aspect-ratio: 16 / 10;
   }
 
+  /* keep the full QR Studio thumbnail visible on tablet */
+  .project-visual--qr {
+    aspect-ratio: 4 / 3.3;
+  }
+
   .resume-card {
     grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
   }
